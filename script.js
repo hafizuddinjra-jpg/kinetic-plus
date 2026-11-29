@@ -68,6 +68,10 @@ function applyMode(next) {
   const fkk = mode === "fkk";
   document.documentElement.dataset.mode = mode;
   document.querySelectorAll("[data-show]").forEach((el) => { el.hidden = el.dataset.show !== mode; });
+  // Select options: also disable the other mode's choices (Safari ignores hidden options)
+  document.querySelectorAll("option[data-show]").forEach((opt) => { opt.disabled = opt.hidden; });
+  const planSel = document.getElementById("plan");
+  if (planSel.selectedOptions[0] && planSel.selectedOptions[0].disabled) planSel.value = "";
   document.querySelectorAll(".site-nav [data-fkk-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(fkk)));
   document.querySelectorAll("[data-mode-option]").forEach((b) => {
     const on = b.dataset.modeOption === mode;

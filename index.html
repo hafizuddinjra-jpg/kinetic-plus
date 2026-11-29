@@ -327,7 +327,7 @@
             <a class="btn btn-block" href="#register" data-plan="Notes and classes"><span data-show="std">Subscribe</span><span data-show="fkk" hidden>Join free</span></a>
             <ul class="plan-features">
               <li>Everything in Notes</li>
-              <li>4 small-group classes a month, 2 hours each</li>
+              <li><span data-show="std">4 small-group classes a month, 2 hours each</span><span data-show="fkk" hidden>4 full classes a month, 2 hours each</span></li>
               <li>Questions answered between classes</li>
               <li>Your own progress chart</li>
             </ul>
@@ -337,18 +337,18 @@
             <p class="plan-blurb">For a quick fix before a test.</p>
             <p class="plan-price"><span data-show="std"><small>from</small> <span class="roll" data-value="35" data-prefix="RM"></span> <small>per person</small></span><span class="free-badge" data-show="fkk" hidden>Free</span></p>
             <p class="plan-billing"><span data-show="std">Paid before each class.</span><span data-show="fkk" hidden>Free during the FKK trial.</span></p>
-            <a class="btn btn-ghost btn-block" href="#sessions"><span data-show="std">See session prices</span><span data-show="fkk" hidden>See group sizes</span></a>
+            <a class="btn btn-ghost btn-block" href="#sessions"><span data-show="std">See session prices</span><span data-show="fkk" hidden>See the full class</span></a>
             <ul class="plan-features">
               <li>No subscription</li>
-              <li>Groups of 1 to 10 people</li>
-              <li>Bigger groups pay less each</li>
+              <li><span data-show="std">Groups of 1 to 10 people</span><span data-show="fkk" hidden>One full class of 10 to 15 students</span></li>
+              <li><span data-show="std">Bigger groups pay less each</span><span data-show="fkk" hidden>Free for FKK students</span></li>
             </ul>
           </article>
         </div>
 
         <h3 class="sub-heading" id="sessions">Group sessions</h3>
         <p class="fine-print" data-show="std">Price per person for one 2-hour session. The bigger your group, the less each person pays.</p>
-        <p class="fine-print" data-show="fkk" hidden>Bring a group of up to 10. Every session is free for FKK students.</p>
+        <p class="fine-print" data-show="fkk" hidden>FKK sessions run as one full class of 10 to 15 students, 2 hours each, free for FKK students.</p>
 
         <table class="price-table">
           <caption class="sr-only">Group session options</caption>
@@ -361,12 +361,15 @@
             </tr>
           </thead>
           <tbody>
-            <tr><th scope="row">One-to-one</th><td class="size">1 person</td><td class="price num"><span data-show="std">RM120<span class="per"> per person</span></span><span class="free-badge" data-show="fkk" hidden>Free</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="One-to-one session">Book</a></td></tr>
-            <tr><th scope="row">Duo</th><td class="size">2 people</td><td class="price num"><span data-show="std">RM90<span class="per"> per person</span></span><span class="free-badge" data-show="fkk" hidden>Free</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Duo session">Book</a></td></tr>
-            <tr><th scope="row">Small group</th><td class="size">3 to 4 people</td><td class="price num"><span data-show="std">RM65<span class="per"> per person</span></span><span class="free-badge" data-show="fkk" hidden>Free</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Small group session">Book</a></td></tr>
-            <tr><th scope="row">Group</th><td class="size">5 to 6 people</td><td class="price num"><span data-show="std">RM50<span class="per"> per person</span></span><span class="free-badge" data-show="fkk" hidden>Free</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Group session">Book</a></td></tr>
-            <tr><th scope="row">Large group</th><td class="size">7 to 8 people</td><td class="price num"><span data-show="std">RM40<span class="per"> per person</span></span><span class="free-badge" data-show="fkk" hidden>Free</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Large group session">Book</a></td></tr>
-            <tr><th scope="row">Full class</th><td class="size">9 to 10 people</td><td class="price num"><span data-show="std">RM35<span class="per"> per person</span></span><span class="free-badge" data-show="fkk" hidden>Free</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Full class session">Book</a></td></tr>
+            <!-- Standard pricing: six group sizes -->
+            <tr data-show="std"><th scope="row">One-to-one</th><td class="size">1 person</td><td class="price num">RM120<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="One-to-one session">Book</a></td></tr>
+            <tr data-show="std"><th scope="row">Duo</th><td class="size">2 people</td><td class="price num">RM90<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Duo session">Book</a></td></tr>
+            <tr data-show="std"><th scope="row">Small group</th><td class="size">3 to 4 people</td><td class="price num">RM65<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Small group session">Book</a></td></tr>
+            <tr data-show="std"><th scope="row">Group</th><td class="size">5 to 6 people</td><td class="price num">RM50<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Group session">Book</a></td></tr>
+            <tr data-show="std"><th scope="row">Large group</th><td class="size">7 to 8 people</td><td class="price num">RM40<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Large group session">Book</a></td></tr>
+            <tr data-show="std"><th scope="row">Full class</th><td class="size">9 to 10 people</td><td class="price num">RM35<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Full class session">Book</a></td></tr>
+            <!-- FKK free trial: one option only -->
+            <tr data-show="fkk" hidden><th scope="row">Full class</th><td class="size">10 to 15 people</td><td class="price num"><span class="free-badge">Free</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="FKK full class session">Book</a></td></tr>
           </tbody>
         </table>
 
@@ -551,12 +554,13 @@
               <option value="">Choose one</option>
               <option>Notes</option>
               <option>Notes and classes</option>
-              <option>One-to-one session</option>
-              <option>Duo session</option>
-              <option>Small group session</option>
-              <option>Group session</option>
-              <option>Large group session</option>
-              <option>Full class session</option>
+              <option data-show="std">One-to-one session</option>
+              <option data-show="std">Duo session</option>
+              <option data-show="std">Small group session</option>
+              <option data-show="std">Group session</option>
+              <option data-show="std">Large group session</option>
+              <option data-show="std">Full class session</option>
+              <option data-show="fkk" value="FKK full class session" hidden disabled>Full class session (10 to 15 people)</option>
               <option>Formula sheet</option>
               <option>CHE553 question pack</option>
               <option>Year 2 notes bundle</option>
