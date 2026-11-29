@@ -21,7 +21,7 @@
   <main class="doc admin">
     <div class="wrap">
       <h1>Admin</h1>
-      <p class="updated">See student registrations, and approve reviews before they show on the home page.</p>
+      <p class="updated">See student registrations and tutor applications, and approve reviews before they show on the home page.</p>
 
       <form class="admin-login form-light" id="admin-login">
         <label for="admin-key">Admin key</label>
@@ -35,6 +35,11 @@
       <section class="admin-list" id="registrations-section" hidden>
         <h2>Registrations <span class="chip-count" id="registrations-count">0</span></h2>
         <div id="registrations-list"></div>
+      </section>
+
+      <section class="admin-list" id="tutors-section" hidden>
+        <h2>Tutor applications <span class="chip-count" id="tutors-count">0</span></h2>
+        <div id="tutors-list"></div>
       </section>
 
       <section class="admin-list" id="pending-section" hidden>

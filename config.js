@@ -8,12 +8,13 @@ const CONFIG = {
   // (/api/register, read them at /admin). Or paste a Formspree endpoint to send them there instead.
   FORM_ENDPOINT: "",
 
-  // Tutor application form (uploads a file). Needs a form service that accepts files,
-  // such as a paid Formspree plan. While empty, it runs in demo mode.
+  // Tutor application form. Leave empty to save applications in the site's own database and
+  // the qualification file in private Vercel Blob storage (read them at /admin).
   TUTOR_FORM_ENDPOINT: "",
 
-  // Largest qualification file a tutor can upload, in MB.
-  MAX_UPLOAD_MB: 5,
+  // Largest qualification file, in MB. Kept at 3 so uploads fit Vercel's 4.5 MB request limit.
+  // Bigger photos are shrunk automatically before sending; PDFs must already be under this size.
+  MAX_UPLOAD_MB: 3,
 
   // In FKK free trial mode, registration emails must end with this domain.
   FKK_EMAIL_DOMAIN: "student.uitm.edu.my",

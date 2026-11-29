@@ -1,6 +1,7 @@
 /* Admin page: registrations and review moderation. The admin key is kept in memory only, never saved. */
 const API = "/api/admin-reviews";
 const REG_API = "/api/admin-registrations";
+const TUTOR_API = "/api/admin-tutors";
 let adminKey = "";
 
 const statusEl = document.getElementById("admin-status");
@@ -157,10 +158,99 @@ function renderRegistrations(items) {
   document.getElementById("registrations-section").hidden = false;
 }
 
+/* Tutor applications, with a download button for the private qualification file */
+async function downloadFile(app, button) {
+  button.disabled = true;
+  const label = button.textContent;
+  button.textContent = "Downloading...";
+  try {
+    const res = await fetch(`${TUTOR_API}?file=${encodeURIComponent(app.id)}`, { headers: { "x-admin-key": adminKey } });
+    if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+    const url = URL.createObjectURL(await res.blob());
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = app.file.name || "qualification";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  } catch (err) {
+    setStatus(ERRORS[err.status] || "Couldn't download the file. Try again.", "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = label;
+  }
+}
+
+function tutorCard(t) {
+  const article = document.createElement("article");
+  article.className = "admin-card";
+  const title = document.createElement("h3");
+  title.className = "admin-reg-name";
+  title.textContent = `${t.name} (${t.position})`;
+
+  const contact = document.createElement("p");
+  contact.className = "admin-row";
+  const wa = document.createElement("a");
+  wa.href = `https://wa.me/${String(t.phone).replace(/\D/g, "").replace(/^0/, "60")}`;
+  wa.target = "_blank";
+  wa.rel = "noopener";
+  wa.textContent = `WhatsApp ${t.phone}`;
+  const mail = document.createElement("a");
+  mail.href = `mailto:${t.email}`;
+  mail.textContent = t.email;
+  contact.append(wa, document.createTextNode("  ·  "), mail);
+
+  const actions = document.createElement("div");
+  actions.className = "admin-actions";
+  if (t.file && t.file.name) {
+    const dl = document.createElement("button");
+    dl.className = "btn btn-small";
+    dl.type = "button";
+    const kb = t.file.size ? ` (${Math.max(1, Math.round(t.file.size / 1024))} KB)` : "";
+    dl.textContent = `Download ${t.file.type === "application/pdf" ? "PDF" : "image"}${kb}`;
+    dl.addEventListener("click", () => downloadFile(t, dl));
+    actions.appendChild(dl);
+  }
+  const remove = document.createElement("button");
+  remove.className = "btn btn-ghost btn-small";
+  remove.type = "button";
+  remove.textContent = "Delete";
+  remove.addEventListener("click", () => act("delete", t.id, remove, TUTOR_API));
+  actions.appendChild(remove);
+
+  const when = new Date(t.createdAt).toLocaleString("en-MY", { dateStyle: "medium", timeStyle: "short" });
+  article.append(
+    title, contact,
+    row("Qualification", t.qualification),
+    row("Can teach", t.courses),
+    row("Teaching style", t.teaching_style),
+    row("Free times", t.free_times),
+    row("File", t.file && t.file.name),
+    row("Sent", when),
+    actions,
+  );
+  return article;
+}
+
+function renderTutors(items) {
+  const list = document.getElementById("tutors-list");
+  list.replaceChildren(...items.map(tutorCard));
+  if (!items.length) {
+    const empty = document.createElement("p");
+    empty.className = "admin-empty";
+    empty.textContent = "No tutor applications yet. They appear here when someone applies on the Become a tutor page.";
+    list.appendChild(empty);
+  }
+  document.getElementById("tutors-count").textContent = items.length;
+  document.getElementById("tutors-section").hidden = false;
+}
+
 async function refresh() {
-  const [reviews, regs] = await Promise.all([api("GET"), api("GET", null, REG_API)]);
+  const [reviews, regs, tutors] = await Promise.all([api("GET"), api("GET", null, REG_API), api("GET", null, TUTOR_API)]);
   render(reviews);
   renderRegistrations(regs.registrations);
+  renderTutors(tutors.applications);
 }
 
 async function act(action, id, button, url = API) {
