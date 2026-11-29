@@ -2,19 +2,8 @@
 // GET  /api/admin-reviews                       -> pending and approved reviews
 // POST /api/admin-reviews {action, id}          -> action "approve" or "delete"
 // Send the key in the "x-admin-key" header.
-const crypto = require("crypto");
 const { configured, redis, pipeline, readJsonBody } = require("./_redis");
-
-const FAILED_LOGINS_PER_HOUR = 10;
-
-function keyMatches(given) {
-  const expected = process.env.ADMIN_KEY;
-  if (!expected || typeof given !== "string" || !given) return false;
-  // Compare hashes so both sides have the same length, in constant time
-  const a = crypto.createHash("sha256").update(given).digest();
-  const b = crypto.createHash("sha256").update(expected).digest();
-  return crypto.timingSafeEqual(a, b);
-}
+const { checkAdmin } = require("./_auth");
 
 async function loadReviews(ids) {
   if (!ids.length) return [];
@@ -25,20 +14,10 @@ async function loadReviews(ids) {
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (!configured()) return res.status(503).json({ error: "not_configured" });
-  if (!process.env.ADMIN_KEY) return res.status(503).json({ error: "no_admin_key" });
 
   try {
-    // Slow down key guessing: block an address after too many wrong keys in an hour
-    const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
-    const failKey = `rl:admin:${crypto.createHash("sha256").update(ip).digest("hex").slice(0, 16)}`;
-    const fails = Number(await redis("GET", failKey)) || 0;
-    if (fails >= FAILED_LOGINS_PER_HOUR) return res.status(429).json({ error: "too_many_attempts" });
-
-    if (!keyMatches(req.headers["x-admin-key"])) {
-      const n = await redis("INCR", failKey);
-      if (n === 1) await redis("EXPIRE", failKey, 3600);
-      return res.status(401).json({ error: "unauthorized" });
-    }
+    const denied = await checkAdmin(req);
+    if (denied) return res.status(denied[0]).json(denied[1]);
 
     if (req.method === "GET") {
       const [pendingIds, approvedIds] = await pipeline([

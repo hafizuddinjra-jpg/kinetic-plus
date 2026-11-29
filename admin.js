@@ -1,5 +1,6 @@
-/* Review moderation page. The admin key is kept in memory only, never saved. */
+/* Admin page: registrations and review moderation. The admin key is kept in memory only, never saved. */
 const API = "/api/admin-reviews";
+const REG_API = "/api/admin-registrations";
 let adminKey = "";
 
 const statusEl = document.getElementById("admin-status");
@@ -11,8 +12,8 @@ const ERRORS = {
   503: "Reviews aren't connected yet. Add the Upstash Redis database and the ADMIN_KEY variable in Vercel (see README).",
 };
 
-async function api(method, body) {
-  const res = await fetch(API, {
+async function api(method, body, url = API) {
+  const res = await fetch(url, {
     method,
     headers: { "x-admin-key": adminKey, "Content-Type": "application/json", Accept: "application/json" },
     body: body ? JSON.stringify(body) : undefined,
@@ -88,12 +89,81 @@ function render(data) {
   fill("approved-list", "approved-count", "approved-section", data.approved, false);
 }
 
-async function refresh() {
-  const data = await api("GET");
-  render(data);
+/* Registrations: one card per student, newest first */
+function row(label, value) {
+  const p = document.createElement("p");
+  p.className = "admin-row";
+  const b = document.createElement("strong");
+  b.textContent = `${label}: `;
+  p.append(b, document.createTextNode(value || "–"));
+  return p;
 }
 
-async function act(action, id, button) {
+function registrationCard(r) {
+  const article = document.createElement("article");
+  article.className = "admin-card";
+  const title = document.createElement("h3");
+  title.className = "admin-reg-name";
+  title.textContent = r.name; // user input: textContent only
+
+  const when = new Date(r.createdAt).toLocaleString("en-MY", { dateStyle: "medium", timeStyle: "short" });
+  const contact = document.createElement("p");
+  contact.className = "admin-row";
+  const wa = document.createElement("a");
+  const digits = String(r.phone).replace(/\D/g, "").replace(/^0/, "60"); // local 01x number -> 601x
+  wa.href = `https://wa.me/${digits}`;
+  wa.target = "_blank";
+  wa.rel = "noopener";
+  wa.textContent = `WhatsApp ${r.phone}`;
+  const mail = document.createElement("a");
+  mail.href = `mailto:${r.email}`;
+  mail.textContent = r.email;
+  contact.append(wa, document.createTextNode("  ·  "), mail);
+
+  const actions = document.createElement("div");
+  actions.className = "admin-actions";
+  const remove = document.createElement("button");
+  remove.className = "btn btn-ghost btn-small";
+  remove.type = "button";
+  remove.textContent = "Delete";
+  remove.addEventListener("click", () => act("delete", r.id, remove, REG_API));
+  actions.appendChild(remove);
+
+  article.append(
+    title, contact,
+    row("Who", [r.status, r.year].filter(Boolean).join(", ")),
+    row("Wants", r.plan),
+    row("Course", r.course),
+    row("Free times", r.free_times),
+    row("Pricing", r.pricing),
+    row("Student number", r.student_number),
+    row("Message", r.message),
+    row("Sent", when),
+    actions,
+  );
+  return article;
+}
+
+function renderRegistrations(items) {
+  const list = document.getElementById("registrations-list");
+  list.replaceChildren(...items.map(registrationCard));
+  if (!items.length) {
+    const empty = document.createElement("p");
+    empty.className = "admin-empty";
+    empty.textContent = "No registrations yet. They appear here as soon as a student sends the form.";
+    list.appendChild(empty);
+  }
+  document.getElementById("registrations-count").textContent = items.length;
+  document.getElementById("registrations-section").hidden = false;
+}
+
+async function refresh() {
+  const [reviews, regs] = await Promise.all([api("GET"), api("GET", null, REG_API)]);
+  render(reviews);
+  renderRegistrations(regs.registrations);
+}
+
+async function act(action, id, button, url = API) {
   if (action === "delete" && !button.dataset.confirm) {
     // Two-step delete: the first click asks, the second click deletes
     button.dataset.confirm = "1";
@@ -102,7 +172,7 @@ async function act(action, id, button) {
   }
   button.disabled = true;
   try {
-    await api("POST", { action, id });
+    await api("POST", { action, id }, url);
     setStatus(action === "approve" ? "Approved. It's on the home page now." : "Deleted.", "ok");
     await refresh();
   } catch (err) {

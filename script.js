@@ -750,23 +750,29 @@ form.addEventListener("submit", async (e) => {
   }
   freeTimesField.value = availability.values().join(", ");
 
-  if (!CONFIG.FORM_ENDPOINT) {
-    setStatus("Registration complete (demo). Nothing was sent, because this form isn't connected to an inbox yet.", "ok");
-    return;
-  }
+  // Our own API (/api/register, saved for the team at /admin) unless a Formspree endpoint is set
+  const ownApi = !CONFIG.FORM_ENDPOINT;
+  const endpoint = CONFIG.FORM_ENDPOINT || "/api/register";
+  const formData = new FormData(form);
 
   submitBtn.disabled = true;
   submitBtn.textContent = "Sending...";
   setStatus("", "");
   try {
-    const res = await fetch(CONFIG.FORM_ENDPOINT, {
+    const res = await fetch(endpoint, {
       method: "POST",
-      body: new FormData(form),
-      headers: { Accept: "application/json" },
+      body: ownApi ? JSON.stringify(Object.fromEntries(formData)) : formData,
+      headers: ownApi ? { "Content-Type": "application/json", Accept: "application/json" } : { Accept: "application/json" },
     });
-    if (!res.ok) throw new Error(`Form service returned ${res.status}`);
+    if (res.status === 429) {
+      setStatus("You've sent several registrations in the last hour. Message us on WhatsApp instead.", "error");
+      return;
+    }
+    if (!res.ok) throw new Error(`Registration service returned ${res.status}`);
+    const keepStudent = studentNumberField.value;
     form.reset();
     availability.reset();
+    studentNumberField.value = keepStudent;
     applyMode(mode);
     setStatus("Registration sent. We'll message you on WhatsApp within one day.", "ok");
   } catch (err) {

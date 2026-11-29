@@ -4,8 +4,8 @@ const CONFIG = {
   WHATSAPP_NUMBER: "0000000000",
   WHATSAPP_MESSAGE: "Hi Kinetic Plus, I'd like to ask about tutoring.",
 
-  // Student registration form. Paste a Formspree endpoint, for example "https://formspree.io/f/abcdwxyz".
-  // While empty, the form runs in demo mode: it checks the answers and shows a message, but sends nothing.
+  // Student registration form. Leave empty to save registrations in the site's own database
+  // (/api/register, read them at /admin). Or paste a Formspree endpoint to send them there instead.
   FORM_ENDPOINT: "",
 
   // Tutor application form (uploads a file). Needs a form service that accepts files,

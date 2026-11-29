@@ -1513,6 +1513,9 @@ textarea { resize: vertical; min-height: 96px; }
 .admin-meta { margin: 0; font-size: 0.9375rem; color: var(--ink-soft); }
 .admin-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .admin-empty { color: var(--ink-soft); }
+.admin-reg-name { font-size: 1.25rem; }
+.admin-row { margin: 0; font-size: 0.9375rem; overflow-wrap: anywhere; }
+.admin-row strong { font-weight: 650; }
 .admin .form-status[data-state="error"] { color: #b42318; }
 .admin .form-status[data-state="ok"] { color: var(--pine); }
 

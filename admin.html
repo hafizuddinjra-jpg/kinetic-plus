@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>Review approvals | Kinetic Plus</title>
+  <title>Admin | Kinetic Plus</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
@@ -20,17 +20,22 @@
 
   <main class="doc admin">
     <div class="wrap">
-      <h1>Review approvals</h1>
-      <p class="updated">New reviews wait here until you approve them. Approved reviews show on the home page, newest first.</p>
+      <h1>Admin</h1>
+      <p class="updated">See student registrations, and approve reviews before they show on the home page.</p>
 
       <form class="admin-login form-light" id="admin-login">
         <label for="admin-key">Admin key</label>
         <div class="admin-login-row">
           <input id="admin-key" type="password" autocomplete="current-password" required>
-          <button class="btn" type="submit">Show reviews</button>
+          <button class="btn" type="submit">Sign in</button>
         </div>
         <p class="form-status" id="admin-status" role="status" aria-live="polite"></p>
       </form>
+
+      <section class="admin-list" id="registrations-section" hidden>
+        <h2>Registrations <span class="chip-count" id="registrations-count">0</span></h2>
+        <div id="registrations-list"></div>
+      </section>
 
       <section class="admin-list" id="pending-section" hidden>
         <h2>Waiting for approval <span class="chip-count" id="pending-count">0</span></h2>
