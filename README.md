@@ -22,6 +22,20 @@ The "FKK free trial" button switches the page to FKK mode. It shows the same int
 
 While `FORM_ENDPOINT` and `TUTOR_FORM_ENDPOINT` in `config.js` are empty, both forms run in demo mode. They check the answers and show a message, but send nothing. To receive registrations, create a form at formspree.io and paste its endpoint. The tutor form uploads a file, which needs a form service plan that accepts files.
 
+## Reviews and grades
+
+- **Grades:** students type their quiz scores under "Watch your grades go up", and the chart updates straight away. Scores are saved only in that student's browser (localStorage). Nothing is sent to a server.
+- **Reviews:** the "Write a review" form sends reviews to `/api/reviews`, a Vercel function that saves them in an Upstash Redis database. New reviews wait as "pending". Approve them at `/admin`, and they then show on the home page with the average rating. Sample reviews show until the first one is approved.
+
+### Turn on reviews (one time)
+
+1. In Vercel, open the project and go to **Storage**. Click **Create Database**, choose **Upstash for Redis** (free plan) and connect it to this project. Vercel adds the database variables for you.
+2. In **Settings**, then **Environment Variables**, add `ADMIN_KEY` with a long random password, at least 20 characters. Only people who know it can approve reviews.
+3. In **Deployments**, redeploy the latest deployment so the new variables are picked up.
+4. Open `/admin`, enter the admin key, and approve reviews.
+
+Until this is done, the review form says it isn't connected yet, and the sample reviews stay up.
+
 ## Deploy
 
 1. Push this folder to a GitHub repository.

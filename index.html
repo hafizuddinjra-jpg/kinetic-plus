@@ -403,20 +403,33 @@
       <div class="wrap progress-grid">
         <div>
           <h2>Watch your grades go up</h2>
-          <p class="section-lede">Every student gets a progress chart. After each class you take a short quiz, and we track your scores across the semester so you and your tutor can see what's working.</p>
-          <p class="trend-summary" id="trend-summary">In this example, the student's quiz score rises from 42% in week 1 to 78% in week 8, while the class average rises from 50% to 66%.</p>
-          <p class="sample-note">Example data, for illustration</p>
+          <p class="section-lede">After each class you take a short quiz. Type your scores in below and your chart updates straight away, so you and your tutor can see what's working.</p>
+          <p class="trend-summary" id="trend-summary" aria-live="polite"></p>
+          <p class="sample-note" id="chart-sample-note">Example data until you enter your own scores</p>
+
+          <!-- Grade tracker: scores stay in this browser (localStorage), never sent anywhere -->
+          <form class="score-form" id="score-form" novalidate>
+            <fieldset>
+              <legend>Your quiz scores, out of 100</legend>
+              <div class="score-grid" id="score-grid"></div>
+            </fieldset>
+            <p class="score-error" id="score-error" hidden></p>
+            <div class="score-actions">
+              <button class="btn btn-ghost btn-small" type="button" id="score-clear">Clear my scores</button>
+              <p class="score-privacy">Saved only in this browser. Nobody else can see your scores.</p>
+            </div>
+          </form>
         </div>
 
         <figure class="chart-card">
           <figcaption class="chart-title">Quiz score by week (%)</figcaption>
           <ul class="chart-legend" aria-hidden="true">
-            <li><span class="swatch swatch-student"></span>Example student</li>
-            <li><span class="swatch swatch-avg"></span>Class average</li>
+            <li><span class="swatch swatch-student"></span><span id="legend-student">Example student</span></li>
+            <li><span class="swatch swatch-avg"></span>Class average (example)</li>
           </ul>
           <div class="chart-wrap">
             <svg class="chart" id="progress-chart" viewBox="0 0 560 320" role="img" aria-labelledby="chart-desc">
-              <desc id="chart-desc">Line chart of quiz scores from week 1 to week 8. Example student: 42, 48, 55, 58, 64, 69, 73, 78 percent. Class average: 50, 52, 55, 57, 60, 62, 64, 66 percent.</desc>
+              <desc id="chart-desc"></desc>
             </svg>
             <div class="chart-tooltip" id="chart-tooltip" hidden></div>
           </div>
@@ -424,7 +437,7 @@
             <summary>Show the numbers</summary>
             <div class="table-scroll">
               <table>
-                <thead><tr><th scope="col">Week</th><th scope="col">Example student</th><th scope="col">Class average</th></tr></thead>
+                <thead><tr><th scope="col">Week</th><th scope="col" id="table-student-head">Example student</th><th scope="col">Class average</th></tr></thead>
                 <tbody id="chart-table-body"></tbody>
               </table>
             </div>
@@ -437,11 +450,12 @@
     <section class="section" id="reviews">
       <div class="wrap">
         <h2>Ratings and reviews</h2>
-        <p class="section-lede">Students rate every class from 1 to 5 stars. Tutors see their ratings, and we feature reviews that help new students decide.</p>
-        <!-- IMPORTANT: sample reviews. Replace with real student feedback (with permission) before launch. -->
-        <p class="sample-note">Sample reviews. Replace with real ones before launch.</p>
+        <p class="section-lede">Students rate every class from 1 to 5 stars. We read every review before it appears here, and feature the ones that help new students decide.</p>
+        <p class="rating-summary" id="rating-summary" hidden></p>
+        <!-- Sample reviews show until the first real review is approved on admin.html -->
+        <p class="sample-note" id="review-sample-note">Sample reviews. Real reviews appear here once approved.</p>
 
-        <div class="reviews-grid">
+        <div class="reviews-grid" id="reviews-grid" aria-live="polite">
           <figure class="review-card">
             <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 100 20" aria-hidden="true"><use href="#star-row-5"/></svg></div>
             <blockquote>I finally understood McCabe-Thiele after one class. The tutor drew it step by step until it clicked.</blockquote>
@@ -457,6 +471,66 @@
             <blockquote>Our group picked our free times and got matched with a tutor the same week. Classes in the library worked well.</blockquote>
             <figcaption>Sample student, Year 2, CHE463</figcaption>
           </figure>
+        </div>
+
+        <!-- Review form: posts to /api/reviews; reviews wait for approval on admin.html -->
+        <div class="review-form-card">
+          <div class="review-form-intro">
+            <h3>Write a review</h3>
+            <p>Took a class with us? Tell other students how it went. We check every review before it goes on the site.</p>
+          </div>
+          <form class="form form-light" id="review-form" novalidate>
+            <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <fieldset class="field-wide star-field">
+              <legend>Your rating</legend>
+              <div class="star-input" id="star-input">
+                <input type="radio" name="rating" id="rating-1" value="1"><label for="rating-1"><span class="sr-only">1 star</span></label>
+                <input type="radio" name="rating" id="rating-2" value="2"><label for="rating-2"><span class="sr-only">2 stars</span></label>
+                <input type="radio" name="rating" id="rating-3" value="3"><label for="rating-3"><span class="sr-only">3 stars</span></label>
+                <input type="radio" name="rating" id="rating-4" value="4"><label for="rating-4"><span class="sr-only">4 stars</span></label>
+                <input type="radio" name="rating" id="rating-5" value="5"><label for="rating-5"><span class="sr-only">5 stars</span></label>
+                <span class="star-text" id="star-text" aria-hidden="true">Pick 1 to 5 stars</span>
+              </div>
+              <p class="field-error" id="rating-error" hidden></p>
+            </fieldset>
+
+            <div class="field">
+              <label for="rv-name">Name to show <span class="optional">(optional)</span></label>
+              <input id="rv-name" name="name" type="text" maxlength="60" autocomplete="given-name" placeholder="Leave empty to show as FKK student">
+            </div>
+            <div class="field">
+              <label for="rv-year">Year of study</label>
+              <select id="rv-year" name="year">
+                <option value="">Prefer not to say</option>
+                <option>Year 1</option>
+                <option>Year 2</option>
+                <option>Year 3</option>
+                <option>Year 4</option>
+                <option>Postgraduate</option>
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="rv-course">Course <span class="optional">(optional)</span></label>
+              <input id="rv-course" name="course" type="text" maxlength="60" list="course-options" placeholder="For example, CHE544 Separation processes">
+            </div>
+            <div class="field field-wide">
+              <label for="rv-text">Your review</label>
+              <textarea id="rv-text" name="text" rows="4" maxlength="600" required aria-describedby="rv-count rv-text-error" placeholder="What helped you most? What could be better?"></textarea>
+              <p class="hint" id="rv-count">0 of 600 characters</p>
+              <p class="field-error" id="rv-text-error" hidden></p>
+            </div>
+            <div class="field-wide consent">
+              <input id="rv-consent" name="consent" type="checkbox" value="yes" required>
+              <label for="rv-consent">Kinetic Plus may show this review, with the name above, on this website.</label>
+            </div>
+            <p class="field-error field-wide" id="rv-consent-error" hidden></p>
+
+            <div class="form-actions field-wide">
+              <button class="btn" type="submit">Send review</button>
+              <p class="form-status" id="review-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
         </div>
       </div>
     </section>

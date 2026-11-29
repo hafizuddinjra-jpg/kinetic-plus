@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Review approvals | Kinetic Plus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Kinetic Plus</a>
+      <a class="btn btn-ghost btn-small" href="index.html#reviews">See the reviews section</a>
+    </div>
+  </header>
+
+  <main class="doc admin">
+    <div class="wrap">
+      <h1>Review approvals</h1>
+      <p class="updated">New reviews wait here until you approve them. Approved reviews show on the home page, newest first.</p>
+
+      <form class="admin-login form-light" id="admin-login">
+        <label for="admin-key">Admin key</label>
+        <div class="admin-login-row">
+          <input id="admin-key" type="password" autocomplete="current-password" required>
+          <button class="btn" type="submit">Show reviews</button>
+        </div>
+        <p class="form-status" id="admin-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="admin-list" id="pending-section" hidden>
+        <h2>Waiting for approval <span class="chip-count" id="pending-count">0</span></h2>
+        <div id="pending-list"></div>
+      </section>
+
+      <section class="admin-list" id="approved-section" hidden>
+        <h2>On the site <span class="chip-count" id="approved-count">0</span></h2>
+        <div id="approved-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><path id="star" d="M10 1.5 L12.6 7 L18.6 7.6 L14 11.6 L15.4 17.5 L10 14.4 L4.6 17.5 L6 11.6 L1.4 7.6 L7.4 7 Z"/></defs>
+  </svg>
+
+  <script src="admin.js"></script>
+</body>
+</html>
