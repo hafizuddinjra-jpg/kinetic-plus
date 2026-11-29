@@ -153,18 +153,54 @@ const courseGroups = Array.from(document.querySelectorAll("#course-list .course-
 const emptyState = document.getElementById("course-empty");
 const emptyTerm = document.getElementById("course-empty-term");
 
-searchInput.addEventListener("input", () => {
+let yearFilter = "all";
+
+function filterCourses() {
   const term = searchInput.value.trim().toLowerCase();
   let shown = 0;
-  courses.forEach((li) => {
-    const haystack = `${li.textContent} ${li.dataset.keywords || ""}`.toLowerCase();
-    const match = term === "" || haystack.includes(term);
-    li.hidden = !match;
-    if (match) shown += 1;
+  courseGroups.forEach((group) => {
+    const inYear = yearFilter === "all" || group.getAttribute("aria-labelledby") === yearFilter;
+    let groupShown = 0;
+    group.querySelectorAll("li").forEach((li) => {
+      const haystack = `${li.textContent} ${li.dataset.keywords || ""}`.toLowerCase();
+      const match = inYear && (term === "" || haystack.includes(term));
+      li.hidden = !match;
+      if (match) groupShown += 1;
+    });
+    group.hidden = groupShown === 0;
+    shown += groupShown;
   });
-  courseGroups.forEach((group) => { group.hidden = !group.querySelector("li:not([hidden])"); });
-  emptyTerm.textContent = searchInput.value.trim();
+  emptyTerm.textContent = searchInput.value.trim() || "this filter";
   emptyState.hidden = shown > 0;
+}
+searchInput.addEventListener("input", filterCourses);
+
+/* Year filter chips (after 21st.dev "Chip Filter"): a single-select radio group with counts */
+const chips = Array.from(document.querySelectorAll(".chip-filter [data-year]"));
+document.querySelectorAll("[data-count]").forEach((el) => {
+  const key = el.dataset.count;
+  el.textContent = key === "all"
+    ? courses.length
+    : document.querySelectorAll(`[aria-labelledby="${key}"] li`).length;
+});
+function selectChip(chip, focus) {
+  yearFilter = chip.dataset.year;
+  chips.forEach((c) => {
+    const on = c === chip;
+    c.setAttribute("aria-checked", String(on));
+    c.tabIndex = on ? 0 : -1;
+  });
+  if (focus) chip.focus();
+  filterCourses();
+}
+chips.forEach((chip, i) => {
+  chip.addEventListener("click", () => selectChip(chip, false));
+  chip.addEventListener("keydown", (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    selectChip(chips[(i + step + chips.length) % chips.length], true);
+  });
 });
 
 const courseOptions = document.getElementById("course-options");

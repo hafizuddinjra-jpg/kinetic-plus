@@ -358,7 +358,7 @@ button, a, summary, label { -webkit-tap-highlight-color: transparent; }
 .hero-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 10px;
   margin: 32px 0 0;
   padding: 0;
   list-style: none;
@@ -369,12 +369,18 @@ button, a, summary, label { -webkit-tap-highlight-color: transparent; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  padding: 6px 14px 6px 10px;
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
 }
 .hero-facts li::before {
   content: "";
-  width: 8px; height: 8px;
-  background: var(--ink);
-  transform: rotate(45deg);
+  width: 16px;
+  height: 16px;
+  background: var(--series-a);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* Process flow diagram */
@@ -536,10 +542,38 @@ button, a, summary, label { -webkit-tap-highlight-color: transparent; }
 }
 .compare-table tbody tr + tr { border-top: 1px solid var(--line); }
 .compare-table tbody th { font-weight: 600; }
+/* Highlighted Kinetic Plus column (after 21st.dev "Comparison Table") */
+.compare-table .col-kp {
+  background: #dcecd0;
+  border-inline: 2px solid var(--pine);
+}
+.compare-table thead .col-kp { color: var(--paper-2); background: var(--pine); }
+.compare-table tfoot td { padding-block: 14px; border-top: 1px solid var(--line); }
+.compare-table .yes,
+.compare-table .no { white-space: normal; }
 .compare-table .yes { font-weight: 700; color: var(--pine); }
-.compare-table .yes::before { content: "\2713\00a0"; }
 .compare-table .no { color: var(--ink-soft); }
-.compare-table .no::before { content: "\2013\00a0"; }
+.compare-table .yes::before,
+.compare-table .no::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  vertical-align: -4px;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+          mask: var(--icon) center / contain no-repeat;
+}
+.compare-table .yes::before {
+  background: var(--series-a);
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23fff'/%3E%3Cpath d='m7 12.5 3.2 3.2L17 9' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask-mode: luminance;
+          mask-mode: luminance;
+}
+.compare-table .no::before {
+  background: var(--ink-soft);
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='m8.5 8.5 7 7m0-7-7 7' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
 
 /* Matching steps: a real sequence, so numbered */
 .match-steps {
@@ -551,16 +585,77 @@ button, a, summary, label { -webkit-tap-highlight-color: transparent; }
   list-style: none;
   counter-reset: step;
 }
+/* Numbered timeline (after 21st.dev "How It Works Timeline"): circles joined by a dashed line */
 .match-steps li {
+  position: relative;
   counter-increment: step;
-  padding-top: 20px;
-  border-top: 2px solid var(--ink);
+  padding-top: 72px;
 }
-.match-steps h3::before {
-  content: counter(step) ". ";
-  color: var(--amber-deep);
+.match-steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--paper-2);
+  background: var(--pine);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 var(--amber);
+}
+.match-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: 64px;
+  right: -36px;
+  border-top: 2px dashed var(--ink);
 }
 .match-steps p { margin-top: 10px; color: var(--ink-soft); }
+
+/* Year filter chips (after 21st.dev "Chip Filter") */
+.chip-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+.chip-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.chip-filter button:hover { box-shadow: 3px 3px 0 var(--ink); }
+.chip-filter button[aria-checked="true"] { color: var(--paper-2); background: var(--pine); }
+.chip-count {
+  min-width: 26px;
+  padding: 0 7px;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--amber-soft);
+  border-radius: 999px;
+}
+.chip-filter button[aria-checked="true"] .chip-count { background: var(--amber); }
 
 /* Courses */
 .search { display: grid; gap: 8px; width: min(100%, 380px); }
@@ -1025,9 +1120,25 @@ textarea { resize: vertical; min-height: 96px; }
   color: var(--ink-soft);
 }
 
-/* FAQ */
-.faq { margin-top: 32px; max-width: 820px; border-top: 2px solid var(--ink); }
-.faq details { border-bottom: 1px solid var(--line); }
+/* FAQ: separated accordion cards (after 21st.dev "Accordion"), smooth height where supported */
+.faq { display: grid; gap: 12px; margin-top: 32px; max-width: 820px; }
+.faq details {
+  padding: 0 20px;
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  transition: box-shadow 0.25s var(--ease);
+}
+.faq details[open] { box-shadow: 4px 4px 0 var(--ink); }
+@supports (interpolate-size: allow-keywords) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.3s var(--ease), content-visibility 0.3s allow-discrete;
+  }
+  .faq details[open]::details-content { height: auto; }
+}
 .faq summary {
   display: flex;
   align-items: center;
@@ -1280,6 +1391,15 @@ textarea { resize: vertical; min-height: 96px; }
   .pfd { max-width: 560px; }
   .register-grid { grid-template-columns: 1fr; }
   .match-steps { grid-template-columns: 1fr; }
+  .match-steps li { padding-top: 10px; padding-left: 76px; min-height: 52px; }
+  .match-steps li:not(:last-child)::after {
+    top: 60px;
+    left: 25px;
+    right: auto;
+    bottom: -28px;
+    border-top: 0;
+    border-left: 2px dashed var(--ink);
+  }
 }
 
 @media (max-width: 640px) {

@@ -154,22 +154,26 @@
         </ul>
 
         <div class="table-scroll">
+          <!-- Comparison table with a highlighted column, after 21st.dev "Comparison Table" -->
           <table class="compare-table">
             <caption>Kinetic Plus compared with an AI chatbot</caption>
             <thead>
               <tr>
                 <th scope="col">What you get</th>
-                <th scope="col">Kinetic Plus</th>
+                <th scope="col" class="col-kp">Kinetic Plus</th>
                 <th scope="col">AI chatbot</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Answers checked by someone who passed the course</th><td class="yes">Yes</td><td class="no">No</td></tr>
-              <tr><th scope="row">Uses your syllabus's equations and notation</th><td class="yes">Yes</td><td class="no">Not always</td></tr>
-              <tr><th scope="row">Finds the mistake in your own working</th><td class="yes">Yes, live in class</td><td class="no">Only if you type it all in</td></tr>
-              <tr><th scope="row">Exam-style practice sets for each course</th><td class="yes">Yes</td><td class="no">No</td></tr>
-              <tr><th scope="row">Instant answers at any hour</th><td class="no">No, we reply within the day</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Answers checked by someone who passed the course</th><td class="col-kp yes">Yes</td><td class="no">No</td></tr>
+              <tr><th scope="row">Uses your syllabus's equations and notation</th><td class="col-kp yes">Yes</td><td class="no">Not always</td></tr>
+              <tr><th scope="row">Finds the mistake in your own working</th><td class="col-kp yes">Yes, live in class</td><td class="no">Only if you type it all in</td></tr>
+              <tr><th scope="row">Exam-style practice sets for each course</th><td class="col-kp yes">Yes</td><td class="no">No</td></tr>
+              <tr><th scope="row">Instant answers at any hour</th><td class="col-kp no">No, we reply within the day</td><td class="yes">Yes</td></tr>
             </tbody>
+            <tfoot>
+              <tr><td></td><td class="col-kp"><a class="btn btn-small" href="#register">Register now</a></td><td></td></tr>
+            </tfoot>
           </table>
         </div>
       </div>
@@ -179,7 +183,8 @@
     <section class="section" id="how">
       <div class="wrap">
         <h2>We match you with a tutor who is free when you are</h2>
-        <ol class="match-steps">
+        <!-- Numbered timeline, after 21st.dev "How It Works Timeline" -->
+        <ol class="match-steps" data-reveal>
           <li>
             <h3>Pick your free times</h3>
             <p>Tick the days and times you're free when you register. Tutors do the same.</p>
@@ -208,6 +213,15 @@
             <label for="course-search">Search courses</label>
             <input type="search" id="course-search" placeholder="Try CHE545 or distillation" autocomplete="off">
           </div>
+        </div>
+
+        <!-- Single-select filter chips, after 21st.dev "Chip Filter" -->
+        <div class="chip-filter" role="radiogroup" aria-label="Filter courses by year">
+          <button type="button" role="radio" aria-checked="true" data-year="all">All <span class="chip-count" data-count="all"></span></button>
+          <button type="button" role="radio" aria-checked="false" data-year="cg-year1" tabindex="-1">Year 1 <span class="chip-count" data-count="cg-year1"></span></button>
+          <button type="button" role="radio" aria-checked="false" data-year="cg-year2" tabindex="-1">Year 2 <span class="chip-count" data-count="cg-year2"></span></button>
+          <button type="button" role="radio" aria-checked="false" data-year="cg-year3" tabindex="-1">Year 3 <span class="chip-count" data-count="cg-year3"></span></button>
+          <button type="button" role="radio" aria-checked="false" data-year="cg-final" tabindex="-1">Final year <span class="chip-count" data-count="cg-final"></span></button>
         </div>
 
         <div class="course-groups" id="course-list">
