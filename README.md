@@ -28,6 +28,13 @@ While `FORM_ENDPOINT` and `TUTOR_FORM_ENDPOINT` in `config.js` are empty, both f
 2. In Vercel, choose **Add New**, then **Project**, and import the repository. Leave the framework preset as **Other** with no build command.
 3. Every push to `main` redeploys the site automatically.
 
+## Design credits
+
+- Design rules and checks came from the UI UX Pro Max skill: page structure, chart guidance, a segmented-control pattern and the accessibility checklist.
+- Rebuilt in plain HTML, CSS and JavaScript from two 21st.dev components:
+  - "Pricing Toggle" from Caliper UI gave the sliding Standard / FKK switch and the rolling price digits.
+  - "Icon Feature Grid" gave the "Why us" icon cards and their staggered entrance.
+
 ## Before launch
 
 - Replace the sample reviews and the example progress data with real ones, with students' permission.

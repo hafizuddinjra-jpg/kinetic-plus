@@ -30,7 +30,38 @@ document.addEventListener("keydown", (e) => {
    with every price replaced by "Free". Share it with a link ending in ?fkk=1 */
 const pricingField = document.getElementById("pricing-field");
 const statusSelect = document.getElementById("status");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let mode = new URLSearchParams(location.search).has("fkk") ? "fkk" : "std";
+
+/* Rolling price digits, adapted from 21st.dev "Pricing Toggle": each digit is a 0-9 column
+   that slides to its value, so prices roll in when standard pricing is shown. */
+const rolls = Array.from(document.querySelectorAll(".roll[data-value]"));
+rolls.forEach((roll) => {
+  const value = roll.dataset.value;
+  roll.setAttribute("role", "img");
+  roll.setAttribute("aria-label", `${roll.dataset.prefix || ""}${value}`);
+  let html = `<span class="roll-prefix" aria-hidden="true">${roll.dataset.prefix || ""}</span>`;
+  for (const ch of value) {
+    html += '<span class="digit" aria-hidden="true"><span class="digit-col" data-digit="' + ch + '">' +
+      Array.from({ length: 10 }, (_, d) => `<span>${d}</span>`).join("") + "</span></span>";
+  }
+  roll.innerHTML = html;
+});
+
+function rollPrices() {
+  const cols = document.querySelectorAll(".digit-col");
+  if (reduceMotion) {
+    cols.forEach((c) => { c.style.transform = `translateY(${-c.dataset.digit * 10}%)`; });
+    return;
+  }
+  cols.forEach((c) => { c.classList.add("no-anim"); c.style.transform = "translateY(0)"; });
+  void document.body.offsetHeight; // commit the reset before rolling
+  cols.forEach((c, i) => {
+    c.classList.remove("no-anim");
+    c.style.transitionDelay = `${(i % 2) * 60}ms`;
+    c.style.transform = `translateY(${-c.dataset.digit * 10}%)`;
+  });
+}
 
 function applyMode(next) {
   mode = next;
@@ -38,8 +69,14 @@ function applyMode(next) {
   document.documentElement.dataset.mode = mode;
   document.querySelectorAll("[data-show]").forEach((el) => { el.hidden = el.dataset.show !== mode; });
   document.querySelectorAll(".site-nav [data-fkk-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(fkk)));
+  document.querySelectorAll("[data-mode-option]").forEach((b) => {
+    const on = b.dataset.modeOption === mode;
+    b.setAttribute("aria-checked", String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
   pricingField.value = fkk ? "FKK free trial" : "Standard";
   if (fkk && !statusSelect.value) statusSelect.value = "FKK student, UiTM";
+  if (!fkk) rollPrices();
 
   const url = new URL(location.href);
   if (fkk) url.searchParams.set("fkk", "1"); else url.searchParams.delete("fkk");
@@ -50,10 +87,64 @@ document.querySelectorAll("[data-fkk-toggle]").forEach((btn) => {
   btn.addEventListener("click", () => {
     applyMode(mode === "fkk" ? "std" : "fkk");
     setMenu(false);
-    if (mode === "fkk") window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (mode === "fkk") window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+});
+
+// Segmented switch in the Plans section: click, or use the arrow keys like a radio group
+const modeOptions = Array.from(document.querySelectorAll("[data-mode-option]"));
+modeOptions.forEach((btn) => {
+  btn.addEventListener("click", () => applyMode(btn.dataset.modeOption));
+  btn.addEventListener("keydown", (e) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    const next = mode === "fkk" ? "std" : "fkk";
+    applyMode(next);
+    modeOptions.find((b) => b.dataset.modeOption === next).focus();
   });
 });
 applyMode(mode);
+
+/* ---------- Header shadow once the page scrolls ---------- */
+const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+/* ---------- Staggered entrance for [data-reveal] grids (adapted from 21st.dev "Icon Feature Grid") ---------- */
+if ("IntersectionObserver" in window && !reduceMotion) {
+  document.documentElement.classList.add("reveal-ready");
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const grid = entry.target;
+      grid.classList.add("is-revealed");
+      revealObserver.unobserve(grid);
+      // Drop the staggered timing once the entrance is over, so hover feels instant
+      setTimeout(() => grid.classList.add("reveal-done"), 600 + grid.children.length * 80);
+    });
+  }, { rootMargin: "0px 0px -80px 0px" });
+  document.querySelectorAll("[data-reveal]").forEach((grid) => {
+    Array.from(grid.children).forEach((child, i) => child.style.setProperty("--i", i));
+    revealObserver.observe(grid);
+  });
+}
+
+/* ---------- Phone sticky call to action: hidden over the hero and the register form ---------- */
+const mobileCta = document.getElementById("mobile-cta");
+if ("IntersectionObserver" in window) {
+  const seen = { top: true, register: false };
+  const update = () => {
+    const show = !seen.top && !seen.register;
+    mobileCta.classList.toggle("is-visible", show);
+    mobileCta.inert = !show;
+  };
+  const ctaObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { seen[entry.target.id] = entry.isIntersecting; });
+    update();
+  });
+  ctaObserver.observe(document.getElementById("top"));
+  ctaObserver.observe(document.getElementById("register"));
+}
 
 /* ---------- Course search ---------- */
 const searchInput = document.getElementById("course-search");
