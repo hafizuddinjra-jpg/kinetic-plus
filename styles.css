@@ -249,6 +249,9 @@ button, a, summary, label { -webkit-tap-highlight-color: transparent; }
   white-space: nowrap;
 }
 
+.brand-logo { display: block; height: 54px; width: auto; }
+@media (max-width: 640px) { .brand-logo { height: 40px; } }
+
 .site-nav {
   display: flex;
   align-items: center;
