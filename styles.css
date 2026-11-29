@@ -935,6 +935,8 @@ textarea { resize: vertical; min-height: 96px; }
 }
 .price-table .book { text-align: right; width: 1%; white-space: nowrap; }
 .price-table .per { display: none; }
+.price-table .per-desktop { font-size: 1rem; font-weight: 600; font-stretch: 100%; color: var(--ink-soft); }
+@media (max-width: 640px) { .price-table .per-desktop { display: none; } }
 .price-table tr.is-picked { background: #dbe9cd; }
 
 .fine-print {

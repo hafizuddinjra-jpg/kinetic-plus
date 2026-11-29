@@ -273,8 +273,6 @@
               <li data-keywords="environment wastewater air pollution solid waste treatment"><h4><span class="code">CPE649</span> Environmental engineering</h4><p>Wastewater treatment, air pollution control, solid waste management.</p></li>
               <li data-keywords="food preservation thermal processing drying freezing shelf life"><h4><span class="code">CBE658</span> Food preservation</h4><p>Thermal processing, drying, freezing and shelf life.</p></li>
               <li data-keywords="downstream bioprocess bioseparation centrifugation chromatography crystallization"><h4><span class="code">CBE660</span> Downstream processing</h4><p>Cell disruption, centrifugation, filtration, chromatography and crystallization of bioproducts.</p></li>
-              <li data-keywords="leadership ethics professional engineer code of ethics"><h4><span class="code">CPE680</span> Leadership and professional ethics</h4><p>Engineering leadership, codes of ethics, professional responsibility.</p></li>
-              <li data-keywords="entrepreneurship business plan model startup"><h4><span class="code">ENT600</span> Technology entrepreneurship</h4><p>Spotting opportunities, business models, writing a business plan.</p></li>
             </ul>
           </section>
         </div>
@@ -292,7 +290,7 @@
           <div>
             <h2 data-show="std">Plans</h2>
             <h2 data-show="fkk" hidden>Free for FKK students</h2>
-            <p class="section-lede" data-show="std">Students from outside FKK subscribe monthly or pay per session. FKK students get everything free during the trial.</p>
+            <p class="section-lede" data-show="std">Students from outside FKK subscribe monthly or pay by the hour. FKK students get everything free during the trial.</p>
             <p class="section-lede" data-show="fkk" hidden>You're viewing the FKK free trial. Every plan, class and set of notes below is free for FKK students.</p>
           </div>
           <!-- Segmented switch, adapted from 21st.dev "Pricing Toggle" -->
@@ -332,21 +330,21 @@
             </ul>
           </article>
           <article class="plan">
-            <h3>Pay per session</h3>
+            <h3>Pay per hour</h3>
             <p class="plan-blurb">For a quick fix before a test.</p>
-            <p class="plan-price"><span data-show="std"><small>from</small> <span class="roll" data-value="35" data-prefix="RM"></span> <small>per person</small></span><span class="free-badge" data-show="fkk" hidden>Free</span></p>
+            <p class="plan-price"><span data-show="std"><span class="roll" data-value="100" data-prefix="RM"></span> <small>per hour</small></span><span class="free-badge" data-show="fkk" hidden>Free</span></p>
             <p class="plan-billing"><span data-show="std">Paid before each class.</span><span data-show="fkk" hidden>Free during the FKK trial.</span></p>
-            <a class="btn btn-ghost btn-block" href="#sessions"><span data-show="std">See session prices</span><span data-show="fkk" hidden>See the full class</span></a>
+            <a class="btn btn-ghost btn-block" href="#sessions"><span data-show="std">See the hourly rate</span><span data-show="fkk" hidden>See the full class</span></a>
             <ul class="plan-features">
               <li>No subscription</li>
-              <li><span data-show="std">Groups of 1 to 10 people</span><span data-show="fkk" hidden>One full class of 10 to 15 students</span></li>
-              <li><span data-show="std">Bigger groups pay less each</span><span data-show="fkk" hidden>Free for FKK students</span></li>
+              <li><span data-show="std">Book as many hours as you need</span><span data-show="fkk" hidden>One full class of 10 to 15 students</span></li>
+              <li><span data-show="std">One price, whatever your group size</span><span data-show="fkk" hidden>Free for FKK students</span></li>
             </ul>
           </article>
         </div>
 
         <h3 class="sub-heading" id="sessions">Group sessions</h3>
-        <p class="fine-print" data-show="std">Price per person for one 2-hour session. The bigger your group, the less each person pays.</p>
+        <p class="fine-print" data-show="std">One rate for every class: RM100 per hour of tutoring, paid before each class.</p>
         <p class="fine-print" data-show="fkk" hidden>FKK sessions run as one full class of 10 to 15 students, 2 hours each, free for FKK students.</p>
 
         <table class="price-table">
@@ -355,18 +353,13 @@
             <tr>
               <th scope="col">Package</th>
               <th scope="col">Group size</th>
-              <th scope="col" class="num"><span data-show="std">Per person, per session</span><span data-show="fkk" hidden>FKK price</span></th>
+              <th scope="col" class="num"><span data-show="std">Price</span><span data-show="fkk" hidden>FKK price</span></th>
               <th scope="col"><span class="sr-only">Book</span></th>
             </tr>
           </thead>
           <tbody>
-            <!-- Standard pricing: six group sizes -->
-            <tr data-show="std"><th scope="row">One-to-one</th><td class="size">1 person</td><td class="price num">RM120<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="One-to-one session">Book</a></td></tr>
-            <tr data-show="std"><th scope="row">Duo</th><td class="size">2 people</td><td class="price num">RM90<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Duo session">Book</a></td></tr>
-            <tr data-show="std"><th scope="row">Small group</th><td class="size">3 to 4 people</td><td class="price num">RM65<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Small group session">Book</a></td></tr>
-            <tr data-show="std"><th scope="row">Group</th><td class="size">5 to 6 people</td><td class="price num">RM50<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Group session">Book</a></td></tr>
-            <tr data-show="std"><th scope="row">Large group</th><td class="size">7 to 8 people</td><td class="price num">RM40<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Large group session">Book</a></td></tr>
-            <tr data-show="std"><th scope="row">Full class</th><td class="size">9 to 10 people</td><td class="price num">RM35<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Full class session">Book</a></td></tr>
+            <!-- Standard pricing: one hourly rate -->
+            <tr data-show="std"><th scope="row">Tutoring session</th><td class="size">1 to 10 people</td><td class="price num">RM100<span class="per"> per hour</span><span class="per-desktop"> / hour</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Hourly session">Book</a></td></tr>
             <!-- FKK free trial: one option only -->
             <tr data-show="fkk" hidden><th scope="row">Full class</th><td class="size">10 to 15 people</td><td class="price num"><span class="free-badge">Free</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="FKK full class session">Book</a></td></tr>
           </tbody>
@@ -627,12 +620,7 @@
               <option value="">Choose one</option>
               <option>Notes</option>
               <option>Notes and classes</option>
-              <option data-show="std">One-to-one session</option>
-              <option data-show="std">Duo session</option>
-              <option data-show="std">Small group session</option>
-              <option data-show="std">Group session</option>
-              <option data-show="std">Large group session</option>
-              <option data-show="std">Full class session</option>
+              <option data-show="std" value="Hourly session">Hourly session (RM100 per hour)</option>
               <option data-show="fkk" value="FKK full class session" hidden disabled>Full class session (10 to 15 people)</option>
               <option>Formula sheet</option>
               <option>CHE553 question pack</option>
