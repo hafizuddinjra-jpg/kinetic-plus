@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Become a tutor | Kinetic Plus</title>
+  <meta name="description" content="Lecturers, students and alumni: teach chemical engineering with Kinetic Plus. No camera needed.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%231E4A33'/%3E%3Cpath d='M5 6 C9 19 15 23 25 24' fill='none' stroke='%23EEF5E6' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M21 6 V14 M17 10 H25' stroke='%23F2B53A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Kinetic Plus home">
+        <svg class="brand-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M3 3 V27 H27" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M5 6 C9 19 15 23 27 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M21 4 V12 M17 8 H25" stroke="var(--amber-deep)" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>Kinetic Plus</span>
+      </a>
+      <a class="btn btn-ghost btn-small" href="index.html">Back to home</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section register tutor-page">
+      <div class="wrap register-grid">
+        <div class="register-copy">
+          <h1>Become a tutor</h1>
+          <p>Lecturers, students and alumni who know chemical engineering well can teach small groups with Kinetic Plus.</p>
+          <p><strong>You don't need to show your face.</strong> Teach by voice, chat and shared screen if you prefer. Many of our best tutors are shy in front of a camera.</p>
+
+          <h2 class="steps-heading">What happens next</h2>
+          <ol class="steps">
+            <li>We check your details and qualification document.</li>
+            <li>We invite you to a short trial lesson online.</li>
+            <li>We match you with students whose free times overlap with yours.</li>
+          </ol>
+          <p>We reply by email within 3 working days.</p>
+        </div>
+
+        <form class="form" id="tutor-form" name="tutor-application" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="New Kinetic Plus tutor application">
+          <input type="hidden" name="free_times" id="t-free-times" value="">
+          <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="field">
+            <label for="t-name">Full name</label>
+            <input id="t-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="t-email">Email</label>
+            <input id="t-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field field-wide">
+            <label for="t-phone">WhatsApp number</label>
+            <input id="t-phone" name="phone" type="tel" autocomplete="tel" required>
+          </div>
+
+          <fieldset class="choice-group field-wide">
+            <legend>Position</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="position" value="Lecturer" required> Lecturer</label>
+              <label class="choice"><input type="radio" name="position" value="Student"> Student</label>
+              <label class="choice"><input type="radio" name="position" value="Alumni"> Alumni</label>
+            </div>
+          </fieldset>
+
+          <div class="field field-wide">
+            <label for="t-qualification">Qualification</label>
+            <input id="t-qualification" name="qualification" type="text" placeholder="For example, BEng (Hons) Chemical Engineering, CGPA 3.50" required>
+          </div>
+
+          <div class="field field-wide">
+            <label for="t-courses">Courses you can teach</label>
+            <input id="t-courses" name="courses" type="text" placeholder="For example, CHE463 Heat transfer, CHE544 Separation processes" required>
+          </div>
+
+          <fieldset class="choice-group field-wide">
+            <legend>How do you want to teach?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="teaching_style" value="Camera on" required> Camera on</label>
+              <label class="choice"><input type="radio" name="teaching_style" value="Voice and screen only"> Voice and screen only</label>
+              <label class="choice"><input type="radio" name="teaching_style" value="In person"> In person</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-wide availability" data-availability>
+            <legend>When are you free to teach?</legend>
+            <p class="hint">Tick every slot that works. We match you with students who are free at the same time.</p>
+          </fieldset>
+
+          <div class="field field-wide">
+            <label for="qualification-file">Qualification document</label>
+            <input id="qualification-file" name="qualification_file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" aria-describedby="file-hint file-info" required>
+            <p class="hint" id="file-hint">Degree certificate, or your latest transcript if you're a student. PDF, JPG or PNG, up to <span data-max-mb>5</span> MB.</p>
+            <p class="hint file-info" id="file-info" aria-live="polite"></p>
+          </div>
+
+          <div class="field-wide consent">
+            <input id="t-consent" name="consent" type="checkbox" value="yes" required>
+            <label for="t-consent">I confirm these details are true and the document is mine. Kinetic Plus may keep them to review my application, as described in the <a href="privacy.html">privacy policy</a>.</label>
+          </div>
+
+          <div class="form-actions field-wide">
+            <button class="btn" type="submit">Send application</button>
+            <p class="form-status" id="tutor-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-base">
+      <p>&copy; <span id="year">2026</span> Kinetic Plus</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="availability.js"></script>
+  <script src="tutor.js"></script>
+</body>
+</html>

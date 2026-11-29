@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kinetic Plus | Chemical engineering tutoring for FKK students</title>
+  <meta name="description" content="Kinetic Plus: small-group chemical engineering tutoring that follows the UiTM syllabus. Real tutors, checked calculations, complete notes, tutorials and exam-style questions. Free for FKK students during the trial.">
+  <meta property="og:title" content="Kinetic Plus | Chemical engineering tutoring">
+  <meta property="og:description" content="Real tutors, checked calculations, and notes that follow your syllabus. Free for FKK students during the trial.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%231E4A33'/%3E%3Cpath d='M5 6 C9 19 15 23 25 24' fill='none' stroke='%23EEF5E6' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M21 6 V14 M17 10 H25' stroke='%23F2B53A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Kinetic Plus home">
+        <svg class="brand-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M3 3 V27 H27" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M5 6 C9 19 15 23 27 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M21 4 V12 M17 8 H25" stroke="var(--amber-deep)" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>Kinetic Plus</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="#why">Why us</a>
+        <a href="#courses">Courses</a>
+        <a href="#plans">Plans</a>
+        <a href="#progress">Progress</a>
+        <a href="#faq">FAQ</a>
+        <a href="tutor.html">Become a tutor</a>
+        <button class="btn btn-small btn-fkk" type="button" data-fkk-toggle aria-pressed="false">
+          <span data-show="std">FKK free trial</span>
+          <span data-show="fkk" hidden>Standard pricing</span>
+        </button>
+        <a class="btn btn-small" href="#register">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Shown only in FKK free trial mode -->
+  <div class="fkk-banner" data-show="fkk" hidden role="status">
+    <div class="wrap fkk-banner-inner">
+      <p><strong>FKK free trial is on.</strong> Classes, notes and question sets are free for FKK students, so prices are hidden.</p>
+      <button class="btn btn-ghost btn-small" type="button" data-fkk-toggle>Show standard pricing</button>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Chemical engineering tutoring that follows your syllabus.</h1>
+          <p class="lede">Kinetic Plus matches you with tutors who have passed your UiTM courses. Learn in small groups with real worked calculations, complete notes, tutorials and exam-style questions. Online or in person.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#register">Register now</a>
+            <button class="btn btn-fkk" type="button" data-fkk-toggle data-show="std">FKK student? Try it free</button>
+            <a class="btn btn-ghost" href="#plans" data-show="fkk" hidden>See what's free</a>
+          </div>
+          <ul class="hero-facts">
+            <li>Tutors who passed your courses</li>
+            <li>Online or in person</li>
+            <li>Notes, tutorials and exam-style questions</li>
+          </ul>
+        </div>
+
+        <figure class="pfd">
+          <svg viewBox="0 0 600 460" role="img" aria-labelledby="pfd-title pfd-desc">
+            <title id="pfd-title">How a Kinetic Plus class works</title>
+            <desc id="pfd-desc">A process flow diagram. Stream 1, you in week 10, feeds into R-101, a two-hour class. Stream 2 leaves exam-ready. Stream 3 recycles free questions between classes back into the next class.</desc>
+            <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path class="draw d1" pathLength="1" d="M12 210 H166"/>
+              <path class="draw d2" pathLength="1" d="M170 150 Q170 105 245 105 Q320 105 320 150 V290 Q320 335 245 335 Q170 335 170 290 Z"/>
+              <path class="draw d2" pathLength="1" d="M245 62 V268"/>
+              <path class="draw d2" pathLength="1" d="M213 268 H277"/>
+              <path class="late l2" d="M213 260 V276 M277 260 V276"/>
+              <rect class="late l2" x="226" y="38" width="38" height="24" rx="3"/>
+              <path class="draw d3" pathLength="1" d="M322 210 H450"/>
+              <path class="draw d3" pathLength="1" d="M454 186 H566 L590 210 L566 234 H454 Z"/>
+              <path class="draw d4" pathLength="1" d="M398 210 V412 H140 V290 H166"/>
+              <path class="late l4 valve" d="M286 402 L314 422 V402 L286 422 Z"/>
+            </g>
+            <g fill="currentColor">
+              <path class="late l1" d="M154 202 L168 210 L154 218 Z"/>
+              <path class="late l3" d="M438 202 L452 210 L438 218 Z"/>
+              <circle class="late l4" cx="398" cy="210" r="5"/>
+              <path class="late l4" d="M154 282 L168 290 L154 298 Z"/>
+            </g>
+            <g class="tag late l1" transform="translate(70 210)"><path d="M0 -12 L12 0 L0 12 L-12 0 Z"/><text y="4.5">1</text></g>
+            <g class="tag late l3" transform="translate(422 210)"><path d="M0 -12 L12 0 L0 12 L-12 0 Z"/><text y="4.5">2</text></g>
+            <g class="tag late l4" transform="translate(140 350)"><path d="M0 -12 L12 0 L0 12 L-12 0 Z"/><text y="4.5">3</text></g>
+            <text class="label late l1" x="12" y="190">You, week 10</text>
+            <text class="note late l1" x="16" y="248" transform="rotate(-3 16 248)">stuck on kinetics</text>
+            <text class="motor late l2" x="245" y="55">M</text>
+            <text class="label strong center late l2" x="245" y="364">R-101</text>
+            <text class="label center late l2" x="245" y="386">Class with a tutor, 2 h</text>
+            <text class="label strong center late l3" x="517" y="216">Exam-ready</text>
+            <text class="note late l4" x="150" y="448" transform="rotate(-2 150 448)">free Q&amp;A between classes</text>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- WHY US vs AI -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <h2>Why learn with Kinetic Plus instead of AI?</h2>
+        <p class="section-lede">AI chatbots answer fast, but they can't check your answer against your syllabus or see where your own working went wrong. Our tutors can.</p>
+
+        <div class="reasons">
+          <article class="reason">
+            <h3>Real calculations, checked</h3>
+            <p>Every worked solution uses the equations, units and assumptions from your syllabus, and a tutor checks it. AI can give confident answers that are wrong.</p>
+          </article>
+          <article class="reason">
+            <h3>Follows the UiTM syllabus</h3>
+            <p>Course codes, topics and question styles match what you study at FKK, from CHE413 Fluid Mechanics to CPE604 Plant Design.</p>
+          </article>
+          <article class="reason">
+            <h3>Notes, tutorials and exam-style questions</h3>
+            <p>Complete notes for each course, worked tutorials, and practice questions in exam style, all written by our own tutors.</p>
+          </article>
+          <article class="reason">
+            <h3>Tutors don't need a camera</h3>
+            <p>Tutors can teach by voice, chat and shared screen without showing their face. Skilled students who are shy can still teach, and you still learn from a real person.</p>
+          </article>
+          <article class="reason">
+            <h3>Learn anywhere</h3>
+            <p>Online, at the library, at your college or wherever your group agrees. You choose the place.</p>
+          </article>
+          <article class="reason">
+            <h3>Assignment guidance, not ghostwriting</h3>
+            <p>Stuck on an assignment? A tutor walks you through the method and checks your approach. You write and submit your own work.</p>
+          </article>
+        </div>
+
+        <div class="table-scroll">
+          <table class="compare-table">
+            <caption>Kinetic Plus compared with an AI chatbot</caption>
+            <thead>
+              <tr>
+                <th scope="col">What you get</th>
+                <th scope="col">Kinetic Plus</th>
+                <th scope="col">AI chatbot</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Answers checked by someone who passed the course</th><td class="yes">Yes</td><td class="no">No</td></tr>
+              <tr><th scope="row">Uses your syllabus's equations and notation</th><td class="yes">Yes</td><td class="no">Not always</td></tr>
+              <tr><th scope="row">Finds the mistake in your own working</th><td class="yes">Yes, live in class</td><td class="no">Only if you type it all in</td></tr>
+              <tr><th scope="row">Exam-style practice sets for each course</th><td class="yes">Yes</td><td class="no">No</td></tr>
+              <tr><th scope="row">Instant answers at any hour</th><td class="no">No, we reply within the day</td><td class="yes">Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW MATCHING WORKS -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <h2>We match you with a tutor who is free when you are</h2>
+        <ol class="match-steps">
+          <li>
+            <h3>Pick your free times</h3>
+            <p>Tick the days and times you're free when you register. Tutors do the same.</p>
+          </li>
+          <li>
+            <h3>We find the overlap</h3>
+            <p>We pair your group with a tutor who knows your course and is free at the same time.</p>
+          </li>
+          <li>
+            <h3>Learn where it suits you</h3>
+            <p>Meet online or in person. Your tutor sends the notes and practice questions before class.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="section" id="courses">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Courses we tutor</h2>
+            <p class="section-lede">From first-year calculus to plant design. Search by course code or topic. Don't see yours? Message us. We can usually find a tutor.</p>
+          </div>
+          <div class="search">
+            <label for="course-search">Search courses</label>
+            <input type="search" id="course-search" placeholder="Try CHE545 or distillation" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="course-groups" id="course-list">
+          <section class="course-group" aria-labelledby="cg-year1">
+            <h3 class="course-group-title" id="cg-year1">Year 1</h3>
+            <ul class="course-list">
+              <li data-keywords="intro units dimensions process variables unit operations"><h4><span class="code">CPE420</span> Introduction to chemical engineering</h4><p>Units and dimensions, process variables, unit operations and what chemical engineers do.</p></li>
+              <li data-keywords="fluids bernoulli pipe friction pump reynolds statics"><h4><span class="code">CHE413</span> Fluid mechanics for chemical engineering</h4><p>Fluid statics, Bernoulli, pipe flow and friction losses, pumps.</p></li>
+              <li data-keywords="chemistry stoichiometry equilibrium kinetics industrial"><h4><span class="code">CHE434</span> Process chemistry</h4><p>Reactions, stoichiometry, equilibrium and kinetics used in industrial processes.</p></li>
+              <li data-keywords="drawing orthographic isometric section cad autocad"><h4><span class="code">CPE414</span> Engineering drawing</h4><p>Orthographic and isometric views, sectioning, dimensioning, CAD.</p></li>
+              <li data-keywords="math calculus limits differentiation integration"><h4><span class="code">MAT435</span> Calculus for engineers</h4><p>Limits, differentiation, integration and their applications.</p></li>
+              <li data-keywords="math calculus partial derivatives multiple integrals series ode differential equations"><h4><span class="code">MAT455</span> Further calculus for engineers</h4><p>Partial derivatives, multiple integrals, series, differential equations.</p></li>
+              <li data-keywords="organic chemistry mechanisms functional groups stereochemistry"><h4><span class="code">CHE430</span> Organic chemistry</h4><p>Functional groups, reaction mechanisms, stereochemistry.</p></li>
+              <li data-keywords="thermo thermodynamics first law second law entropy steam tables cycle"><h4><span class="code">CHE433</span> Thermodynamics</h4><p>First and second laws, properties of pure substances, steam tables, power and refrigeration cycles.</p></li>
+              <li data-keywords="cpp mass balance material balance recycle bypass purge"><h4><span class="code">CHE471</span> Chemical process principles I</h4><p>Material balances on single and multiple units, recycle, bypass and purge.</p></li>
+            </ul>
+          </section>
+          <section class="course-group" aria-labelledby="cg-year2">
+            <h3 class="course-group-title" id="cg-year2">Year 2</h3>
+            <ul class="course-list">
+              <li data-keywords="cpp energy balance enthalpy reactive humidity psychrometric"><h4><span class="code">CHE531</span> Chemical process principles II</h4><p>Energy balances, enthalpy calculations, reactive systems, humidity and psychrometric charts.</p></li>
+              <li data-keywords="heat exchanger lmtd ntu conduction convection radiation"><h4><span class="code">CHE463</span> Heat transfer</h4><p>Conduction, convection, radiation, heat exchanger design with LMTD and NTU.</p></li>
+              <li data-keywords="mass transfer diffusion fick coefficients interphase"><h4><span class="code">CHE545</span> Mass transfer</h4><p>Diffusion, mass transfer coefficients, interphase mass transfer.</p></li>
+              <li data-keywords="numerical methods root finding newton linear systems integration ode optimization matlab"><h4><span class="code">CHE555</span> Numerical methods and optimization</h4><p>Root finding, linear systems, numerical integration, ODE solvers, optimization.</p></li>
+              <li data-keywords="sustainability environment management lca life cycle"><h4><span class="code">EEE510</span> Sustainability management</h4><p>Sustainable development, environmental management systems, life cycle thinking.</p></li>
+              <li data-keywords="reaction kinetics cstr pfr batch reactor rate law mole balance"><h4><span class="code">CHE502</span> Reaction engineering I</h4><p>Rate laws, mole balances, batch, CSTR and PFR design.</p></li>
+              <li data-keywords="transport phenomena shell balance momentum navier stokes"><h4><span class="code">CHE522</span> Transport phenomena</h4><p>Shell balances and equations of change for momentum, heat and mass.</p></li>
+              <li data-keywords="separation distillation mccabe thiele absorption stripping extraction"><h4><span class="code">CHE544</span> Separation processes</h4><p>Distillation with McCabe-Thiele, absorption, stripping, extraction.</p></li>
+              <li data-keywords="thermo thermodynamics vle phase equilibrium solution fugacity reaction equilibrium"><h4><span class="code">CHE553</span> Chemical engineering thermodynamics</h4><p>Solution thermodynamics, vapor-liquid equilibrium, chemical reaction equilibrium.</p></li>
+              <li data-keywords="control laplace transfer function pid stability block diagram"><h4><span class="code">CPE501</span> Chemical process control</h4><p>Laplace transforms, transfer functions, PID control, stability.</p></li>
+            </ul>
+          </section>
+          <section class="course-group" aria-labelledby="cg-year3">
+            <h3 class="course-group-title" id="cg-year3">Year 3</h3>
+            <ul class="course-list">
+              <li data-keywords="reaction multiple reactions non-isothermal catalysis rtd residence time kinetics"><h4><span class="code">CHE505</span> Reaction engineering II</h4><p>Multiple reactions, non-isothermal reactors, catalysis, residence time distribution.</p></li>
+              <li data-keywords="project management cpm pert gantt scheduling cost risk"><h4><span class="code">CPE520</span> Project management</h4><p>Planning, scheduling with CPM and PERT, cost and risk control.</p></li>
+              <li data-keywords="plant design economics npv capex opex profitability sizing"><h4><span class="code">CPE604</span> Plant design and economics</h4><p>Equipment sizing, capital and operating costs, NPV and profitability.</p></li>
+              <li data-keywords="process integration pinch heat exchanger network energy targeting"><h4><span class="code">CPE614</span> Process integration</h4><p>Pinch analysis, heat exchanger networks, energy targeting.</p></li>
+            </ul>
+          </section>
+          <section class="course-group" aria-labelledby="cg-final">
+            <h3 class="course-group-title" id="cg-final">Final year and electives</h3>
+            <ul class="course-list">
+              <li data-keywords="materials corrosion selection pressure vessel equipment design"><h4><span class="code">CPE601</span> Materials and design of process equipment</h4><p>Material selection, corrosion, pressure vessel and equipment design.</p></li>
+              <li data-keywords="simulation aspen hysys flowsheet sensitivity"><h4><span class="code">CPE605</span> Process simulation</h4><p>Building and solving process flowsheets in simulators such as Aspen.</p></li>
+              <li data-keywords="modelling modeling first principles dynamic model"><h4><span class="code">CPE606</span> Process modelling</h4><p>First-principles models of process units and how to solve them.</p></li>
+              <li data-keywords="safety hazop risk fire explosion relief hazard"><h4><span class="code">CPE615</span> Process safety</h4><p>Hazard identification, HAZOP, risk assessment, fires and explosions, relief systems.</p></li>
+              <li data-keywords="control instrumentation loop tuning practice"><h4><span class="code">CPE622</span> Process control practices</h4><p>Instrumentation, control loop design and controller tuning in real plants.</p></li>
+              <li data-keywords="environment wastewater air pollution solid waste treatment"><h4><span class="code">CPE649</span> Environmental engineering</h4><p>Wastewater treatment, air pollution control, solid waste management.</p></li>
+              <li data-keywords="food preservation thermal processing drying freezing shelf life"><h4><span class="code">CBE658</span> Food preservation</h4><p>Thermal processing, drying, freezing and shelf life.</p></li>
+              <li data-keywords="downstream bioprocess bioseparation centrifugation chromatography crystallization"><h4><span class="code">CBE660</span> Downstream processing</h4><p>Cell disruption, centrifugation, filtration, chromatography and crystallization of bioproducts.</p></li>
+              <li data-keywords="leadership ethics professional engineer code of ethics"><h4><span class="code">CPE680</span> Leadership and professional ethics</h4><p>Engineering leadership, codes of ethics, professional responsibility.</p></li>
+              <li data-keywords="entrepreneurship business plan model startup"><h4><span class="code">ENT600</span> Technology entrepreneurship</h4><p>Spotting opportunities, business models, writing a business plan.</p></li>
+            </ul>
+          </section>
+        </div>
+
+        <p class="empty-state" id="course-empty" hidden>
+          No course matches "<span id="course-empty-term"></span>". <a href="#register">Register</a> and name it in your message. We'll check if a tutor can cover it.
+        </p>
+      </div>
+    </section>
+
+    <!-- PLANS (prices hidden in FKK mode) -->
+    <section class="section" id="plans">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 data-show="std">Plans</h2>
+            <h2 data-show="fkk" hidden>Free for FKK students</h2>
+            <p class="section-lede" data-show="std">Students from outside FKK subscribe monthly or pay per session. FKK students get everything free during the trial.</p>
+            <p class="section-lede" data-show="fkk" hidden>You're viewing the FKK free trial. Every plan, class and set of notes below is free for FKK students.</p>
+          </div>
+          <p class="note note-aside" aria-hidden="true" data-show="std">FKK? it's free</p>
+          <p class="note note-aside" aria-hidden="true" data-show="fkk" hidden>no prices for FKK</p>
+        </div>
+
+        <!-- MONETIZE: example prices in RM for students outside FKK. -->
+        <div class="plans">
+          <article class="plan">
+            <h3>Notes</h3>
+            <p class="plan-price"><span data-show="std">RM19 <small>a month</small></span><span class="free-badge" data-show="fkk" hidden>Free</span></p>
+            <p>Complete notes, worked tutorials and exam-style question sets for all your courses.</p>
+            <a class="btn btn-ghost" href="#register" data-plan="Notes"><span data-show="std">Subscribe</span><span data-show="fkk" hidden>Join free</span></a>
+          </article>
+          <article class="plan plan-featured">
+            <h3>Notes and classes</h3>
+            <p class="plan-price"><span data-show="std">RM59 <small>a month</small></span><span class="free-badge" data-show="fkk" hidden>Free</span></p>
+            <p>Everything in Notes, plus 4 small-group classes a month (2 hours each) and questions between classes.</p>
+            <a class="btn" href="#register" data-plan="Notes and classes"><span data-show="std">Subscribe</span><span data-show="fkk" hidden>Join free</span></a>
+          </article>
+          <article class="plan">
+            <h3>Pay per session</h3>
+            <p class="plan-price"><span data-show="std"><small>from</small> RM35 <small>per person</small></span><span class="free-badge" data-show="fkk" hidden>Free</span></p>
+            <p>No subscription. Book a 2-hour class for your group whenever you need one.</p>
+            <a class="btn btn-ghost" href="#sessions"><span data-show="std">See session prices</span><span data-show="fkk" hidden>See group sizes</span></a>
+          </article>
+        </div>
+
+        <h3 class="sub-heading" id="sessions">Group sessions</h3>
+        <p class="fine-print" data-show="std">Price per person for one 2-hour session. The bigger your group, the less each person pays.</p>
+        <p class="fine-print" data-show="fkk" hidden>Bring a group of up to 10. Every session is free for FKK students.</p>
+
+        <table class="price-table">
+          <caption class="sr-only">Group session options</caption>
+          <thead>
+            <tr>
+              <th scope="col">Package</th>
+              <th scope="col">Group size</th>
+              <th scope="col" class="num"><span data-show="std">Per person, per session</span><span data-show="fkk" hidden>FKK price</span></th>
+              <th scope="col"><span class="sr-only">Book</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">One-to-one</th><td class="size">1 person</td><td class="price num"><span data-show="std">RM120<span class="per"> per person</span></span><span class="free-badge" data-show="fkk" hidden>Free</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="One-to-one session">Book</a></td></tr>
+            <tr><th scope="row">Duo</th><td class="size">2 people</td><td class="price num"><span data-show="std">RM90<span class="per"> per person</span></span><span class="free-badge" data-show="fkk" hidden>Free</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Duo session">Book</a></td></tr>
+            <tr><th scope="row">Small group</th><td class="size">3 to 4 people</td><td class="price num"><span data-show="std">RM65<span class="per"> per person</span></span><span class="free-badge" data-show="fkk" hidden>Free</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Small group session">Book</a></td></tr>
+            <tr><th scope="row">Group</th><td class="size">5 to 6 people</td><td class="price num"><span data-show="std">RM50<span class="per"> per person</span></span><span class="free-badge" data-show="fkk" hidden>Free</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Group session">Book</a></td></tr>
+            <tr><th scope="row">Large group</th><td class="size">7 to 8 people</td><td class="price num"><span data-show="std">RM40<span class="per"> per person</span></span><span class="free-badge" data-show="fkk" hidden>Free</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Large group session">Book</a></td></tr>
+            <tr><th scope="row">Full class</th><td class="size">9 to 10 people</td><td class="price num"><span data-show="std">RM35<span class="per"> per person</span></span><span class="free-badge" data-show="fkk" hidden>Free</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Full class session">Book</a></td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub-heading" id="notes">Buy notes</h3>
+        <p class="fine-print">Our own notes, written by our tutors. We never share exam papers marked sulit (confidential). Every practice question is written by our tutors in exam style.</p>
+        <div class="packs">
+          <article class="pack">
+            <h4>Heat and mass transfer formula sheet</h4>
+            <p>Two pages with every correlation you need for the final, with units and when to use each one.</p>
+            <p class="pack-price"><span data-show="std">Free</span><span class="free-badge" data-show="fkk" hidden>Free</span></p>
+            <a class="btn btn-ghost" href="#register" data-plan="Formula sheet">Get the free sheet</a>
+          </article>
+          <article class="pack">
+            <h4>CHE553 thermodynamics question pack</h4>
+            <p>40 exam-style questions with full worked solutions, sorted by topic.</p>
+            <p class="pack-price"><span data-show="std">RM15</span><span class="free-badge" data-show="fkk" hidden>Free</span></p>
+            <a class="btn" href="#register" data-plan="CHE553 question pack"><span data-show="std">Buy the pack</span><span data-show="fkk" hidden>Get it free</span></a>
+          </article>
+          <article class="pack">
+            <h4>Year 2 notes bundle</h4>
+            <p>Notes and practice sets for every Year 2 core course in one download.</p>
+            <p class="pack-price"><span data-show="std">RM49</span><span class="free-badge" data-show="fkk" hidden>Free</span></p>
+            <a class="btn" href="#register" data-plan="Year 2 notes bundle"><span data-show="std">Buy the bundle</span><span data-show="fkk" hidden>Get it free</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS CHART -->
+    <section class="section" id="progress">
+      <div class="wrap progress-grid">
+        <div>
+          <h2>Watch your grades go up</h2>
+          <p class="section-lede">Every student gets a progress chart. After each class you take a short quiz, and we track your scores across the semester so you and your tutor can see what's working.</p>
+          <p class="trend-summary" id="trend-summary">In this example, the student's quiz score rises from 42% in week 1 to 78% in week 8, while the class average rises from 50% to 66%.</p>
+          <p class="sample-note">Example data, for illustration</p>
+        </div>
+
+        <figure class="chart-card">
+          <figcaption class="chart-title">Quiz score by week (%)</figcaption>
+          <ul class="chart-legend" aria-hidden="true">
+            <li><span class="swatch swatch-student"></span>Example student</li>
+            <li><span class="swatch swatch-avg"></span>Class average</li>
+          </ul>
+          <div class="chart-wrap">
+            <svg class="chart" id="progress-chart" viewBox="0 0 560 320" role="img" aria-labelledby="chart-desc">
+              <desc id="chart-desc">Line chart of quiz scores from week 1 to week 8. Example student: 42, 48, 55, 58, 64, 69, 73, 78 percent. Class average: 50, 52, 55, 57, 60, 62, 64, 66 percent.</desc>
+            </svg>
+            <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+          </div>
+          <details class="chart-table">
+            <summary>Show the numbers</summary>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th scope="col">Week</th><th scope="col">Example student</th><th scope="col">Class average</th></tr></thead>
+                <tbody id="chart-table-body"></tbody>
+              </table>
+            </div>
+          </details>
+        </figure>
+      </div>
+    </section>
+
+    <!-- RATINGS AND REVIEWS -->
+    <section class="section" id="reviews">
+      <div class="wrap">
+        <h2>Ratings and reviews</h2>
+        <p class="section-lede">Students rate every class from 1 to 5 stars. Tutors see their ratings, and we feature reviews that help new students decide.</p>
+        <!-- IMPORTANT: sample reviews. Replace with real student feedback (with permission) before launch. -->
+        <p class="sample-note">Sample reviews. Replace with real ones before launch.</p>
+
+        <div class="reviews-grid">
+          <figure class="review-card">
+            <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 100 20" aria-hidden="true"><use href="#star-row-5"/></svg></div>
+            <blockquote>I finally understood McCabe-Thiele after one class. The tutor drew it step by step until it clicked.</blockquote>
+            <figcaption>Sample student, Year 2, CHE544</figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 100 20" aria-hidden="true"><use href="#star-row-5"/></svg></div>
+            <blockquote>My tutor found the unit mistake in my reactor sizing that I'd missed three times. AI never spotted it.</blockquote>
+            <figcaption>Sample student, Year 3, CHE505</figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="stars" role="img" aria-label="4 out of 5 stars"><svg viewBox="0 0 100 20" aria-hidden="true"><use href="#star-row-4"/></svg></div>
+            <blockquote>Our group picked our free times and got matched with a tutor the same week. Classes in the library worked well.</blockquote>
+            <figcaption>Sample student, Year 2, CHE463</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Is Kinetic Plus free for FKK students?</summary>
+            <p>Yes. During the trial, classes, notes and question sets are free for FKK students. Register with your UiTM student email. Students from other faculties and universities pay the standard prices.</p>
+          </details>
+          <details>
+            <summary>Do you share past exam papers?</summary>
+            <p>No. Exam papers marked sulit (confidential) are never shared. Our tutors write their own exam-style questions on the same topics.</p>
+          </details>
+          <details>
+            <summary>Will a tutor do my assignment for me?</summary>
+            <p>No. Tutors guide you through the method, the equations and the checks. You write and submit your own work.</p>
+          </details>
+          <details>
+            <summary>Do tutors have to show their face?</summary>
+            <p>No. Tutors can teach by voice, chat and shared screen.</p>
+          </details>
+          <details>
+            <summary>How do you match tutors and students?</summary>
+            <p>You tick your free times when you register, and tutors do the same. We pair groups and tutors whose free times overlap and who know the course.</p>
+          </details>
+          <details>
+            <summary>Where are classes held?</summary>
+            <p>Online, or in person at a place your group and tutor agree on.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER -->
+    <section class="section register" id="register">
+      <div class="wrap register-grid">
+        <div class="register-copy">
+          <h2>Register</h2>
+          <p data-show="std">Tell us what you're studying and when you're free. We'll match you with a tutor and reply on WhatsApp within one day.</p>
+          <p data-show="fkk" hidden>FKK free trial: register with your UiTM student email. We'll match you with a tutor and reply on WhatsApp within one day.</p>
+          <p>Prefer to chat first? <a href="#" data-whatsapp>Message us on WhatsApp</a>.</p>
+        </div>
+
+        <form class="form" id="register-form" novalidate>
+          <input type="hidden" name="_subject" value="New Kinetic Plus registration">
+          <input type="hidden" name="pricing" id="pricing-field" value="Standard">
+          <input type="hidden" name="free_times" id="free-times-field" value="">
+          <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <p class="field-error" id="name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint email-error">
+            <p class="hint" id="email-hint"><span data-show="std">We'll send your notes here.</span><span data-show="fkk" hidden>Use your UiTM student email.</span></p>
+            <p class="field-error" id="email-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="phone">WhatsApp number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            <p class="field-error" id="phone-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="status">Who are you?</label>
+            <select id="status" name="status" required>
+              <option value="">Choose one</option>
+              <option>FKK student, UiTM</option>
+              <option>Other UiTM faculty</option>
+              <option>Other university</option>
+            </select>
+            <p class="field-error" id="status-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="year">Year of study</label>
+            <select id="year" name="year" required>
+              <option value="">Choose your year</option>
+              <option>Year 1</option>
+              <option>Year 2</option>
+              <option>Year 3</option>
+              <option>Year 4</option>
+              <option>Postgraduate</option>
+            </select>
+            <p class="field-error" id="year-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="plan">What do you want?</label>
+            <select id="plan" name="plan" required>
+              <option value="">Choose one</option>
+              <option>Notes</option>
+              <option>Notes and classes</option>
+              <option>One-to-one session</option>
+              <option>Duo session</option>
+              <option>Small group session</option>
+              <option>Group session</option>
+              <option>Large group session</option>
+              <option>Full class session</option>
+              <option>Formula sheet</option>
+              <option>CHE553 question pack</option>
+              <option>Year 2 notes bundle</option>
+            </select>
+            <p class="field-error" id="plan-error" hidden></p>
+          </div>
+          <div class="field field-wide">
+            <label for="course">Course</label>
+            <input id="course" name="course" type="text" list="course-options" placeholder="For example, CHE463 Heat transfer" required>
+            <datalist id="course-options"></datalist>
+            <p class="field-error" id="course-error" hidden></p>
+          </div>
+
+          <fieldset class="field-wide availability" data-availability>
+            <legend>When are you free?</legend>
+            <p class="hint">Tick every slot that works. We use this to match you with a tutor.</p>
+          </fieldset>
+
+          <div class="field field-wide">
+            <label for="message">Anything else? <span class="optional">(optional)</span></label>
+            <textarea id="message" name="message" rows="3" placeholder="Group members, preferred place, topics you're stuck on"></textarea>
+          </div>
+
+          <div class="form-actions field-wide">
+            <button class="btn" type="submit">Send registration</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">Kinetic Plus</p>
+        <p>Chemical engineering tutoring that follows your syllabus.</p>
+        <p class="footer-partner">Faculties and companies: we welcome MOA and MOU partnerships for software development and marketing. <a href="mailto:hello@kineticplus.example">Email us</a>.</p>
+      </div>
+      <div>
+        <h2 class="footer-heading">Contact</h2>
+        <ul class="footer-list">
+          <li><a href="mailto:hello@kineticplus.example">hello@kineticplus.example</a></li>
+          <li><a href="#" data-whatsapp>WhatsApp</a></li>
+          <li><a href="https://instagram.com/yourhandle">Instagram</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-heading">Site</h2>
+        <ul class="footer-list">
+          <li><a href="#plans">Plans</a></li>
+          <li><a href="tutor.html">Become a tutor</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p>&copy; <span id="year">2026</span> Kinetic Plus</p>
+    </div>
+  </footer>
+
+  <!-- Star rows used by review ratings -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="star" d="M10 1.5 L12.6 7 L18.6 7.6 L14 11.6 L15.4 17.5 L10 14.4 L4.6 17.5 L6 11.6 L1.4 7.6 L7.4 7 Z"/>
+      <g id="star-row-5"><use href="#star" x="0" class="star-on"/><use href="#star" x="20" class="star-on"/><use href="#star" x="40" class="star-on"/><use href="#star" x="60" class="star-on"/><use href="#star" x="80" class="star-on"/></g>
+      <g id="star-row-4"><use href="#star" x="0" class="star-on"/><use href="#star" x="20" class="star-on"/><use href="#star" x="40" class="star-on"/><use href="#star" x="60" class="star-on"/><use href="#star" x="80" class="star-off"/></g>
+    </defs>
+  </svg>
+
+  <script src="config.js"></script>
+  <script src="availability.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
