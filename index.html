@@ -338,13 +338,13 @@
             <ul class="plan-features">
               <li>No subscription</li>
               <li><span data-show="std">Book as many hours as you need</span><span data-show="fkk" hidden>One full class of 10 to 15 students</span></li>
-              <li><span data-show="std">One price, whatever your group size</span><span data-show="fkk" hidden>Free for FKK students</span></li>
+              <li><span data-show="std">Shared by your group: 2 people pay RM50 each</span><span data-show="fkk" hidden>Free for FKK students</span></li>
             </ul>
           </article>
         </div>
 
         <h3 class="sub-heading" id="sessions">Group sessions</h3>
-        <p class="fine-print" data-show="std">One rate for every class: RM100 per hour of tutoring, paid before each class.</p>
+        <p class="fine-print" data-show="std">Every class costs RM100 per hour, shared equally by everyone in your group. For example, 2 people pay RM50 each and 4 people pay RM25 each. Prices are rounded to the nearest ringgit and paid before each class.</p>
         <p class="fine-print" data-show="fkk" hidden>FKK sessions run as one full class of 10 to 15 students, 2 hours each, free for FKK students.</p>
 
         <table class="price-table">
@@ -353,13 +353,18 @@
             <tr>
               <th scope="col">Package</th>
               <th scope="col">Group size</th>
-              <th scope="col" class="num"><span data-show="std">Price</span><span data-show="fkk" hidden>FKK price</span></th>
+              <th scope="col" class="num"><span data-show="std">Per person, per hour</span><span data-show="fkk" hidden>FKK price</span></th>
               <th scope="col"><span class="sr-only">Book</span></th>
             </tr>
           </thead>
           <tbody>
-            <!-- Standard pricing: one hourly rate -->
-            <tr data-show="std"><th scope="row">Tutoring session</th><td class="size">1 to 10 people</td><td class="price num">RM100<span class="per"> per hour</span><span class="per-desktop"> / hour</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Hourly session">Book</a></td></tr>
+            <!-- Standard pricing: RM100 per hour, shared equally by the group (rounded to the nearest ringgit) -->
+            <tr data-show="std"><th scope="row">One-to-one</th><td class="size">1 person</td><td class="price num">RM100<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="One-to-one session">Book</a></td></tr>
+            <tr data-show="std"><th scope="row">Duo</th><td class="size">2 people</td><td class="price num">RM50<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Duo session">Book</a></td></tr>
+            <tr data-show="std"><th scope="row">Small group</th><td class="size">3 to 4 people</td><td class="price num">RM25 <span class="range-to">to</span> RM33<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Small group session">Book</a></td></tr>
+            <tr data-show="std"><th scope="row">Group</th><td class="size">5 to 6 people</td><td class="price num">RM17 <span class="range-to">to</span> RM20<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Group session">Book</a></td></tr>
+            <tr data-show="std"><th scope="row">Large group</th><td class="size">7 to 8 people</td><td class="price num">RM13 <span class="range-to">to</span> RM14<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Large group session">Book</a></td></tr>
+            <tr data-show="std"><th scope="row">Full class</th><td class="size">9 to 10 people</td><td class="price num">RM10 <span class="range-to">to</span> RM11<span class="per"> per person</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="Full class session">Book</a></td></tr>
             <!-- FKK free trial: one option only -->
             <tr data-show="fkk" hidden><th scope="row">Full class</th><td class="size">10 to 15 people</td><td class="price num"><span class="free-badge">Free</span></td><td class="book"><a class="btn btn-small" href="#register" data-plan="FKK full class session">Book</a></td></tr>
           </tbody>
@@ -618,7 +623,12 @@
               <option value="">Choose one</option>
               <option>Notes</option>
               <option>Notes and classes</option>
-              <option data-show="std" value="Hourly session">Hourly session (RM100 per hour)</option>
+              <option data-show="std">One-to-one session</option>
+              <option data-show="std">Duo session</option>
+              <option data-show="std">Small group session</option>
+              <option data-show="std">Group session</option>
+              <option data-show="std">Large group session</option>
+              <option data-show="std">Full class session</option>
               <option data-show="fkk" value="FKK full class session" hidden disabled>Full class session (10 to 15 people)</option>
               <option>Formula sheet</option>
               <option>CHE553 question pack</option>
