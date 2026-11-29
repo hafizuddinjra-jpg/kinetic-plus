@@ -577,6 +577,7 @@
         <form class="form" id="register-form" novalidate>
           <input type="hidden" name="_subject" value="New Kinetic Plus registration">
           <input type="hidden" name="pricing" id="pricing-field" value="Standard">
+          <input type="hidden" name="student_number" id="student-number-field" value="">
           <input type="hidden" name="free_times" id="free-times-field" value="">
           <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -661,6 +662,32 @@
       </div>
     </section>
   </main>
+
+  <!-- FKK free access check: student number + a course code from the Year 1 to Year 4 list -->
+  <dialog class="fkk-dialog" id="fkk-dialog" aria-labelledby="fkk-dialog-title" aria-describedby="fkk-dialog-lede">
+    <form class="form form-light fkk-form" id="fkk-form" novalidate>
+      <h2 id="fkk-dialog-title">FKK free access</h2>
+      <p class="fkk-dialog-lede" id="fkk-dialog-lede">FKK students learn free. Enter your student number and the code of a course you're taking.</p>
+      <div class="field field-wide">
+        <label for="fkk-student">Student number</label>
+        <input id="fkk-student" name="student_number" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="10 digits" aria-describedby="fkk-student-hint fkk-student-error">
+        <p class="hint" id="fkk-student-hint">The 10-digit number on your UiTM student card.</p>
+        <p class="field-error" id="fkk-student-error" hidden></p>
+      </div>
+      <div class="field field-wide">
+        <label for="fkk-course">Course code</label>
+        <input id="fkk-course" name="course_code" type="text" list="fkk-course-codes" maxlength="6" autocomplete="off" placeholder="For example, CHE463" aria-describedby="fkk-course-hint fkk-course-error">
+        <datalist id="fkk-course-codes"></datalist>
+        <p class="hint" id="fkk-course-hint">Any Year 1 to Year 4 course in our list.</p>
+        <p class="field-error" id="fkk-course-error" hidden></p>
+      </div>
+      <div class="form-actions field-wide">
+        <button class="btn" type="submit">Unlock free access</button>
+        <button class="btn btn-ghost" type="button" id="fkk-cancel">Cancel</button>
+      </div>
+      <p class="fkk-dialog-note field-wide">We only use your student number to check that you're an FKK student.</p>
+    </form>
+  </dialog>
 
   <!-- Phone-only sticky call to action; hidden on the hero and the register section -->
   <div class="mobile-cta" id="mobile-cta" inert>

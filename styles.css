@@ -1125,6 +1125,27 @@ textarea { resize: vertical; min-height: 96px; }
   color: var(--ink-soft);
 }
 
+/* FKK free access dialog */
+.fkk-dialog {
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.fkk-dialog::backdrop { background: rgba(20, 51, 34, 0.55); }
+.form.fkk-form { grid-template-columns: 1fr; padding: 28px; }
+.fkk-form h2 { font-size: 1.75rem; }
+.fkk-dialog-lede { color: var(--ink-soft); margin-top: -8px; }
+.fkk-dialog-note { font-size: 0.875rem; color: var(--ink-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .fkk-dialog[open] { animation: swap-in 0.25s var(--ease); }
+}
+
 /* Grade tracker */
 .score-form { margin-top: 28px; }
 .score-form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }

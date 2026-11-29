@@ -31,7 +31,8 @@ document.addEventListener("keydown", (e) => {
 const pricingField = document.getElementById("pricing-field");
 const statusSelect = document.getElementById("status");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let mode = new URLSearchParams(location.search).has("fkk") ? "fkk" : "std";
+let mode = "std";
+const wantsFkk = new URLSearchParams(location.search).has("fkk");
 
 /* Rolling price digits, adapted from 21st.dev "Pricing Toggle": each digit is a 0-9 column
    that slides to its value, so prices roll in when standard pricing is shown. */
@@ -87,27 +88,101 @@ function applyMode(next) {
   history.replaceState(null, "", url);
 }
 
+/* FKK free access check: a student number and a course code from the site's Year 1 to Year 4
+   list unlock FKK mode for this browser session. This is a format check on a static site,
+   not a lookup in UiTM's records. */
+const FKK_KEY = "kineticplus-fkk";
+const fkkDialog = document.getElementById("fkk-dialog");
+const fkkForm = document.getElementById("fkk-form");
+const fkkStudent = document.getElementById("fkk-student");
+const fkkCourse = document.getElementById("fkk-course");
+const studentNumberField = document.getElementById("student-number-field");
+const courseCodes = new Set(Array.from(document.querySelectorAll("#course-list .code")).map((c) => c.textContent.trim().toUpperCase()));
+const fkkCodeList = document.getElementById("fkk-course-codes");
+Array.from(courseCodes).sort().forEach((code) => {
+  const opt = document.createElement("option");
+  opt.value = code;
+  fkkCodeList.appendChild(opt);
+});
+let afterFkkUnlock = null;
+
+function fkkVerified() {
+  try { return JSON.parse(sessionStorage.getItem(FKK_KEY) || "null"); } catch (err) { return null; }
+}
+const savedFkk = fkkVerified();
+if (savedFkk) studentNumberField.value = savedFkk.student;
+
+function requestFkk(onDone) {
+  if (fkkVerified() || studentNumberField.value) {
+    applyMode("fkk");
+    if (onDone) onDone();
+    return;
+  }
+  afterFkkUnlock = onDone || null;
+  ["fkk-student-error", "fkk-course-error"].forEach((id) => { document.getElementById(id).hidden = true; });
+  [fkkStudent, fkkCourse].forEach((i) => i.removeAttribute("aria-invalid"));
+  if (typeof fkkDialog.showModal === "function") fkkDialog.showModal(); else fkkDialog.setAttribute("open", "");
+  fkkStudent.focus();
+}
+
+function fkkFieldError(input, errorId, text) {
+  const err = document.getElementById(errorId);
+  err.textContent = text;
+  err.hidden = !text;
+  if (text) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+  return !text;
+}
+
+fkkStudent.addEventListener("input", () => { fkkStudent.value = fkkStudent.value.replace(/\D/g, "").slice(0, 10); });
+fkkCourse.addEventListener("input", () => { fkkCourse.value = fkkCourse.value.toUpperCase().replace(/\s/g, ""); });
+
+fkkForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const student = fkkStudent.value.trim();
+  const code = fkkCourse.value.trim().toUpperCase();
+  const okStudent = fkkFieldError(fkkStudent, "fkk-student-error",
+    /^20\d{8}$/.test(student) ? "" : "Enter your 10-digit student number. It starts with 20, for example 2024xxxxxx.");
+  const okCourse = fkkFieldError(fkkCourse, "fkk-course-error",
+    courseCodes.has(code) ? "" : "Enter a course code from our Year 1 to Year 4 list, for example CHE463.");
+  if (!okStudent) { fkkStudent.focus(); return; }
+  if (!okCourse) { fkkCourse.focus(); return; }
+
+  try { sessionStorage.setItem(FKK_KEY, JSON.stringify({ student, code })); } catch (err) { /* blocked storage: still unlock for this page */ }
+  studentNumberField.value = student;
+  fkkDialog.close();
+  applyMode("fkk");
+  if (afterFkkUnlock) afterFkkUnlock();
+  afterFkkUnlock = null;
+});
+document.getElementById("fkk-cancel").addEventListener("click", () => fkkDialog.close());
+fkkDialog.addEventListener("click", (e) => { if (e.target === fkkDialog) fkkDialog.close(); }); // click on the backdrop
+
+const scrollToTop = () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+
 document.querySelectorAll("[data-fkk-toggle]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    applyMode(mode === "fkk" ? "std" : "fkk");
     setMenu(false);
-    if (mode === "fkk") window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    if (mode === "fkk") applyMode("std"); else requestFkk(scrollToTop);
   });
 });
 
 // Segmented switch in the Plans section: click, or use the arrow keys like a radio group
 const modeOptions = Array.from(document.querySelectorAll("[data-mode-option]"));
+const focusOption = (m) => modeOptions.find((b) => b.dataset.modeOption === m).focus();
 modeOptions.forEach((btn) => {
-  btn.addEventListener("click", () => applyMode(btn.dataset.modeOption));
+  btn.addEventListener("click", () => {
+    if (btn.dataset.modeOption === "fkk") requestFkk(); else applyMode("std");
+  });
   btn.addEventListener("keydown", (e) => {
     if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
     e.preventDefault();
-    const next = mode === "fkk" ? "std" : "fkk";
-    applyMode(next);
-    modeOptions.find((b) => b.dataset.modeOption === next).focus();
+    if (mode === "fkk") { applyMode("std"); focusOption("std"); }
+    else requestFkk(() => focusOption("fkk"));
   });
 });
 applyMode(mode);
+// A link ending in ?fkk=1 opens the check (or goes straight in if already checked this session)
+if (wantsFkk) requestFkk();
 
 /* ---------- Header shadow once the page scrolls ---------- */
 const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
